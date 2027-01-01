@@ -89,11 +89,6 @@ function tSym(j: number, exp = 1): string {
 
 function cyclicFormalBlock(j: number, l: number, a: number, d: number, eps: 1 | -1): string {
   const gamma = tSym(j, -eps);
-  if (l === 1) {
-    const zPow = a === 0 ? '' : power('z', -a);
-    const idMat = d > 1 ? `I_{${d}}` : '';
-    return mark(j, `t_{${j}}${eps === 1 ? '^{-1}' : ''}${zPow}${idMat}`);
-  }
   const core = `\\mathrm{Cyc}_{${l},${a}}(${gamma})`;
   return d > 1 ? `${core}^{\\oplus ${d}}` : core;
 }
@@ -246,14 +241,14 @@ export function computeQConnection(
     ? I0.map((v) => intrinsicFormalBlock(v, true)).join(' \\oplus ')
     : '\\varnothing';
   const originFormalTex =
-    'A_y \\sim_q ' +
+    '(V|_{R[[z]]},\\, A_y) \\simeq ' +
     (I0.length ? I0.map((v) => cyclicFormalBlock(v.j, v.l, v.a, v.d, 1)).join(' \\oplus ') : '\\varnothing');
 
   const infIntrinsicTex = Iinf.length
     ? Iinf.map((v) => intrinsicFormalBlock(v, false)).join(' \\oplus ')
     : '\\varnothing';
   const infFormalTex =
-    'A_y \\sim_q ' +
+    '(V|_{R[[z]]},\\, A_y) \\simeq ' +
     (Iinf.length ? Iinf.map((v) => cyclicFormalBlock(v.j, v.l, v.a, v.d, -1)).join(' \\oplus ') : '\\varnothing');
 
   // 8. Vertical / finite nonzero singularities (X = t_i for zeros, X = t_i^{-1} for poles; independent of y)
@@ -282,8 +277,8 @@ export function computeQConnection(
           : 't_i^{-1}';
       const factor = isZero ? `(X - ${pt})` : `(X - ${pt})^{-1}`;
       const cond = single
-        ? `X = ${pt}`
-        : `X = ${pt},\\; i \\in \\{${js.map((j) => mark(j, String(j))).join(',')}\\}`;
+        ? `\\text{over } \\mathcal O_{\\mathbb P^1, ${pt}}`
+        : `\\text{over } \\mathcal O_{\\mathbb P^1, ${pt}},\\; i \\in \\{${js.map((j) => mark(j, String(j))).join(',')}\\}`;
 
       if (d > r) {
         return { lhs: '', rhs: `\\varnothing`, cond: `${cond},\\; d_i = ${d} > r = ${r}` };

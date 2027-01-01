@@ -224,8 +224,8 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
                 <RichMath
                   text={
                     isJa
-                      ? '（補基底 $y$ の正則ゲージ同値類で $A_y \\sim_q \\bigoplus \\mathrm{Cyc}_{b_i, a_i}(t_i^{-1})^{\\oplus d_i}$）。'
-                      : ' (regular-gauge class in complement $y$: $A_y \\sim_q \\bigoplus \\mathrm{Cyc}_{b_i, a_i}(t_i^{-1})^{\\oplus d_i}$).'
+                      ? '（補基底 $y$ の形式 $q$-差分加群として $(V|_{R[[z]]},\\, A_y) \\simeq \\bigoplus \\mathrm{Cyc}_{b_i, a_i}(t_i^{-1})^{\\oplus d_i}$）。'
+                      : ' (as a formal $q$-difference module in complement $y$: $(V|_{R[[z]]},\\, A_y) \\simeq \\bigoplus \\mathrm{Cyc}_{b_i, a_i}(t_i^{-1})^{\\oplus d_i}$).'
                   }
                 />
               </li>
@@ -238,8 +238,8 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
                 <RichMath
                   text={
                     isJa
-                      ? '（補基底 $y$ の正則ゲージ同値類で $A_y \\sim_q \\bigoplus \\mathrm{Cyc}_{-b_i, a_i}(t_i)^{\\oplus d_i}$）。'
-                      : ' (regular-gauge class in complement $y$: $A_y \\sim_q \\bigoplus \\mathrm{Cyc}_{-b_i, a_i}(t_i)^{\\oplus d_i}$).'
+                      ? '（補基底 $y$ の形式 $q$-差分加群として $(V|_{R[[z]]},\\, A_y) \\simeq \\bigoplus \\mathrm{Cyc}_{-b_i, a_i}(t_i)^{\\oplus d_i}$）。'
+                      : ' (as a formal $q$-difference module in complement $y$: $(V|_{R[[z]]},\\, A_y) \\simeq \\bigoplus \\mathrm{Cyc}_{-b_i, a_i}(t_i)^{\\oplus d_i}$).'
                   }
                 />
               </li>
@@ -257,8 +257,8 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
                 <RichMath
                   text={
                     isJa
-                      ? '$X = t_i^{\\pm 1}$ で $A_y$ の相対 Smith 指数が $(\\pm 1)^{d_i},\\; 0^{r - d_i}$（複号同順）、他の有限非零点で正則かつ可逆（$y$ によらず不変）。'
-                      : '$X = t_i^{\\pm 1}$ with relative Smith exponents $(\\pm 1)^{d_i},\\; 0^{r - d_i}$ (matching signs) for $A_y$, regular invertible elsewhere (independent of $y$).'
+                      ? '局所環 $\\mathcal O_{\\mathbb P^1, t_i^{\\pm 1}}$ 上で $A_y(X)$ の相対 Smith 指数が $(\\pm 1)^{d_i},\\; 0^{r - d_i}$（複号同順）、他の有限非零点で正則かつ可逆（$y$ によらず不変）。'
+                      : 'Over $\\mathcal O_{\\mathbb P^1, t_i^{\\pm 1}}$, $A_y(X)$ has relative Smith exponents $(\\pm 1)^{d_i},\\; 0^{r - d_i}$ (matching signs), and is regular invertible elsewhere in $\\mathbb G_m$ (independent of $y$).'
                   }
                 />
               </li>
@@ -276,7 +276,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
             <div className="qconn-eq" style={{ marginTop: 6 }}>
               <MathTex
                 display
-                tex={`\\begin{aligned} \\mathrm{Cyc}_{m,a}(\\gamma) &:= \\bigl(R[[u]],\\; A_y\\colon R((u)) \\xrightarrow{\\sim} \\sigma^* R((u))\\bigr), \\qquad R[[u]] = \\bigoplus_{h=0}^{m-1} R[[z]]u^h\\;(u^m = z), \\\\ A_y(u^h) &= c\\,u^{h-a}\\;\\bigl(0\\le h < m,\\; c^m = \\gamma,\\; R((z))\\text{${isJa ? '-線形' : '-linear'}},\\; \\sigma(z) = q^\\varepsilon z\\bigr), \\\\ m = 1 &\\implies A_y = \\gamma z^{-a} \\end{aligned}`}
+                tex={`\\begin{aligned} \\mathrm{Cyc}_{m,a}(\\gamma) &:= \\bigl(R[[u]],\\; A_y\\colon R((u)) \\xrightarrow{\\sim} \\sigma^* R((u))\\bigr), \\qquad R[[u]] = \\bigoplus_{h=0}^{m-1} R[[z]]u^h\\;(u^m = z), \\\\ A_y(u^h) &= c\\,u^{h-a}\\;\\bigl(0\\le h < m,\\; c^m = \\gamma,\\; R((z))\\text{${isJa ? '-線形' : '-linear'}},\\; \\sigma(z) = q^\\varepsilon z\\bigr), \\\\ m = 1 &\\implies \\mathrm{Cyc}_{1,a}(\\gamma) = \\bigl(R[[z]],\\; \\gamma z^{-a}\\bigr) \\end{aligned}`}
               />
             </div>
           </section>
