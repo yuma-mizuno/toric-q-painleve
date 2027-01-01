@@ -6,10 +6,11 @@ import { MathTex, RichMath } from './MathTex';
 interface NotationModalProps {
   open: boolean;
   lang: Lang;
+  totalClasses: number;
   onClose: () => void;
 }
 
-export function NotationModal({ open, lang, onClose }: NotationModalProps) {
+export function NotationModal({ open, lang, totalClasses, onClose }: NotationModalProps) {
   const tr = t(lang);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function NotationModal({ open, lang, onClose }: NotationModalProps) {
         <div className="modal-head">
           <div>
             <span className="layer-tag">
-              <RichMath text={tr.notationTag} />
+              <RichMath text={tr.notationTag(totalClasses)} />
             </span>
             <h2 className="layer-title">
               <RichMath text={tr.notationTitle} />

@@ -97,7 +97,8 @@ export const STRINGS = {
     nightMode: 'ナイト',
     lightMode: 'ライト',
     notationBtn: '記号・規約',
-    notationTag: '全 2,387 類共通の定義・規約',
+    notationTag: (total: number) =>
+      total > 0 ? `全 ${total.toLocaleString()} 類共通の定義・規約` : '共通の定義・規約',
     notationTitle: '記号・規約（量子トーラス・次数一 $q$-接続・$\\operatorname{Hilb}^g(U)$）',
     closeModal: '閉じる',
   },
@@ -197,7 +198,10 @@ export const STRINGS = {
     nightMode: 'Night',
     lightMode: 'Light',
     notationBtn: 'Notation',
-    notationTag: 'Shared Definitions & Conventions (All 2,387 Classes)',
+    notationTag: (total: number) =>
+      total > 0
+        ? `Shared Definitions & Conventions (All ${total.toLocaleString()} Classes)`
+        : 'Shared Definitions & Conventions',
     notationTitle: 'Notation & Conventions (Quantum Torus · Degree-1 $q$-Connection · $\\operatorname{Hilb}^g(U)$)',
     closeModal: 'Close',
   },

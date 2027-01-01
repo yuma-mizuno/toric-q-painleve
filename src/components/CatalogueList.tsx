@@ -110,10 +110,13 @@ export function CatalogueList({
   const patch = (partial: Partial<CatalogueListState>) =>
     onChangeState((prev) => ({ ...prev, ...partial }));
 
-  const genusCounts = useMemo(() => {
-    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const { availableGenera, genusCounts } = useMemo(() => {
+    const counts: Record<number, number> = {};
     for (const e of entries) counts[e.g] = (counts[e.g] || 0) + 1;
-    return counts;
+    const genera = Object.keys(counts)
+      .map(Number)
+      .sort((a, b) => a - b);
+    return { availableGenera: genera, genusCounts: counts };
   }, [entries]);
 
   const rhoOptions = useMemo(() => {
@@ -241,7 +244,7 @@ export function CatalogueList({
         >
           {tr.allGenus} ({entries.length.toLocaleString()})
         </button>
-        {[1, 2, 3, 4, 5].map((g) => (
+        {availableGenera.map((g) => (
           <button
             key={g}
             className="btn"

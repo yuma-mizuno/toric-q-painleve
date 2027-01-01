@@ -143,7 +143,7 @@ export function App() {
       </header>
 
       <main>
-        {loading && <div className="card" style={{ padding: 24 }}>Loading 2,387 classes…</div>}
+        {loading && <div className="card" style={{ padding: 24 }}>Loading catalogue…</div>}
         {error && (
           <div className="card" style={{ padding: 24, color: 'var(--y-highlight)' }}>
             Failed to load catalogue data: {error}
@@ -170,7 +170,12 @@ export function App() {
         )}
       </main>
 
-      <NotationModal open={notationOpen} lang={lang} onClose={() => setNotationOpen(false)} />
+      <NotationModal
+        open={notationOpen}
+        lang={lang}
+        totalClasses={entries.length}
+        onClose={() => setNotationOpen(false)}
+      />
     </div>
   );
 }
