@@ -384,7 +384,7 @@ export function FanDiagram({
       : 'Drag to rotate · Click to flip −x (vertical pole side β = −x)';
   const rayLabelTooltip =
     lang === 'ja'
-      ? 'クリックでこの射線を ker x に設定（再クリックで −x 反転）'
+      ? 'クリックでこの半直線を ker x に設定（再クリックで −x 反転）'
       : 'Click to align ker x to this ray (click again to flip −x)';
 
   const handleSvgMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {

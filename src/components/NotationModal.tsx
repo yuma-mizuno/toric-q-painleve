@@ -67,7 +67,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '向き付き階数 $2$ 格子 $N$、双対 $M$ に対し、原始元 $v_i \\in N$ と正整数 $d_i$（$\\sum_i d_i v_i = 0$、$d$ の原始性不要）および中心 $t_i \\in \\mathbb G_m$ を与える。境界指標 $\\beta_i = \\det(v_i, -) \\in M$、交換行列 $\\varepsilon_{ij} = \\det(v_i, v_j)$、種数 $g = 1 + \\operatorname{Area}(P) - \\tfrac{1}{2}\\sum_i d_i^2 = \\operatorname{int}(P) - \\sum_i \\binom{d_i}{2}$。吹上げ $\\pi\\colon Y \\to \\bar Y$ により定まる曲面 $(Y, D)$ 上の nef 因子類 $L := \\pi^* H_\\Delta - \\sum_i d_i E_i \\in \\operatorname{Pic}(Y)$（第 1 層の $L$；$L\\cdot D_j = 0,\\; L\\cdot E_i = d_i,\\; L^2 = 2g - 2$；$g = 1$ では $L = D = -K_Y$）がスペクトル曲線類を与え、この種子データが de Rham モジュライ $\\mathcal M_{\\mathrm{dR}}$ を定める。'
+                    ? '向き付き階数 $2$ 格子 $N$、双対 $M$ に対し、原始元 $v_i \\in N$ と正整数 $d_i$（$\\sum_i d_i v_i = 0$、$d$ の原始性不要）および中心 $t_i \\in \\mathbb G_m$ を与える。境界指標 $\\beta_i = \\det(v_i, -) \\in M$、交換行列 $\\varepsilon_{ij} = \\det(v_i, v_j)$、種数 $g = 1 + \\operatorname{Area}(P) - \\tfrac{1}{2}\\sum_i d_i^2 = \\operatorname{int}(P) - \\sum_i \\binom{d_i}{2}$。ブローアップ $\\pi\\colon Y \\to \\bar Y$ により定まる曲面 $(Y, D)$ 上の nef 因子類 $L := \\pi^* H_\\Delta - \\sum_i d_i E_i \\in \\operatorname{Pic}(Y)$（第 1 層の $L$；$L\\cdot D_j = 0,\\; L\\cdot E_i = d_i,\\; L^2 = 2g - 2$；$g = 1$ では $L = D = -K_Y$）がスペクトル曲線類を与え、この種子データが de Rham モジュライ $\\mathcal M_{\\mathrm{dR}}$ を定める。'
                     : 'On an oriented rank-$2$ lattice $N$ with dual $M$, a weighted seed consists of primitive $v_i \\in N$, weights $d_i \\in \\mathbb Z_{>0}$ ($\\sum_i d_i v_i = 0$, no primitivity required), and centers $t_i \\in \\mathbb G_m$, with $\\beta_i = \\det(v_i, -) \\in M$, $\\varepsilon_{ij} = \\det(v_i, v_j)$, and $g = 1 + \\operatorname{Area}(P) - \\tfrac{1}{2}\\sum_i d_i^2 = \\operatorname{int}(P) - \\sum_i \\binom{d_i}{2}$. On the blowup surface $\\pi\\colon Y \\to \\bar Y$ with boundary $D$, the nef divisor class $L := \\pi^* H_\\Delta - \\sum_i d_i E_i \\in \\operatorname{Pic}(Y)$ (the $L$ shown in Layer 1; $L\\cdot D_j = 0,\\; L\\cdot E_i = d_i,\\; L^2 = 2g - 2$; for $g = 1$, $L = D = -K_Y$) gives the spectral curve class, and the weighted seed data determines the de Rham moduli space $\\mathcal M_{\\mathrm{dR}}$.'
                 }
               />
@@ -90,7 +90,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '2. 量子トーラス $\\mathcal A$ と旗付き加群 $W$（射影によらない標準対象）'
+                    ? '2. 量子トーラス $\\mathcal A$ とフィルトレーション付き加群 $W$（射影によらない標準対象）'
                     : '2. Quantum Torus $\\mathcal A$ & Filtered Module $W$ (Projection-Independent Object)'
                 }
               />
@@ -99,7 +99,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '底環 $R$ 上の量子トーラス $\\mathcal A$ の左加群 $W$ に、各射線 $\\rho$ ごとの減少フィルトレーション $P_\\rho^j$（$Z_m P_\\rho^j = P_\\rho^{j + m(v_\\rho)}$）と $P_\\rho^0 / P_\\rho^1$ 上の $Z_{\\beta_\\rho} = t_i$ の旗・安定性を課したモジュライを $\\mathcal M_{\\mathrm{dR}}$ とする。'
+                    ? '底環 $R$ 上の量子トーラス $\\mathcal A$ の左加群 $W$ に、各半直線 $\\rho$ ごとの減少フィルトレーション $P_\\rho^j$（$Z_m P_\\rho^j = P_\\rho^{j + m(v_\\rho)}$）と $P_\\rho^0 / P_\\rho^1$ 上の $Z_{\\beta_\\rho} = t_i$ の旗・安定性を課したモジュライを $\\mathcal M_{\\mathrm{dR}}$ とする。'
                     : 'The de Rham moduli space $\\mathcal M_{\\mathrm{dR}}$ parametrizes stable left $\\mathcal A$-modules $W$ with exhaustive decreasing ray filtrations $P_\\rho^j$ ($Z_m P_\\rho^j = P_\\rho^{j + m(v_\\rho)}$) and $Z_{\\beta_\\rho} = t_i$ flags on $P_\\rho^0 / P_\\rho^1$.'
                 }
               />
@@ -122,7 +122,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '3. 原始指標 $x \\in M$ による次数一 $q$-接続（$V \\dashrightarrow \\sigma^* V$）'
+                    ? '3. 原始指標 $x \\in M$ による次数 $1$ の $q$-接続（$V \\dashrightarrow \\sigma^* V$）'
                     : '3. Degree-1 $q$-Connection by Primitive Character $x \\in M$ ($V \\dashrightarrow \\sigma^* V$)'
                 }
               />
@@ -131,7 +131,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '原始元 $x \\in M$ を $1$ つ選ぶと、$\\mathcal A$ の次数分解 $\\mathcal A = \\bigoplus_n \\mathcal A_n$ が定まる。$\\mathbb P^1_X$ 上の階数 $r$、次数 $1$ のベクトル束 $V$（$H := V|_{\\mathbb G_m}$）と左 $\\Lambda$-線形有理同型 $\\Psi$ が固有の $q$-接続である。補基底 $y$（$\\det(x, y) = 1$）を $1$ つ選ぶと $\\sigma^* H \\simeq \\mathcal A_1 \\otimes_\\Lambda H$ により $A_y\\colon V \\dashrightarrow \\sigma^* V$ として表せる（$y\' = y + k x$ で $A_{y\'} = X^{-k} A_y$、$V$ や局所条件は不変）。'
+                    ? '原始元 $x \\in M$ を $1$ つ選ぶと、$\\mathcal A$ の次数分解 $\\mathcal A = \\bigoplus_n \\mathcal A_n$ が定まる。$\\mathbb P^1_X$ 上の階数 $r$、次数 $1$ のベクトル束 $V$（$H := V|_{\\mathbb G_m}$）と左 $\\Lambda$-線形有理同型 $\\Psi$ が（補基底の選択によらない）内在的な $q$-接続である。補基底 $y$（$\\det(x, y) = 1$）を $1$ つ選ぶと $\\sigma^* H \\simeq \\mathcal A_1 \\otimes_\\Lambda H$ により $A_y\\colon V \\dashrightarrow \\sigma^* V$ として表せる（$y\' = y + k x$ で $A_{y\'} = X^{-k} A_y$、$V$ や局所条件は不変）。'
                     : 'Choosing one primitive $x \\in M$ determines the grading $\\mathcal A = \\bigoplus_n \\mathcal A_n$. An intrinsic $q$-connection is a rank-$r$, degree-$1$ bundle $V$ on $\\mathbb P^1_X$ ($H := V|_{\\mathbb G_m}$) with a left $\\Lambda$-linear rational isomorphism $\\Psi$. Any oriented complement $y$ ($\\det(x,y) = 1$) identifies $\\sigma^* H \\simeq \\mathcal A_1 \\otimes_\\Lambda H$ and represents $\\Psi$ as $A_y\\colon V \\dashrightarrow \\sigma^* V$ ($y\' = y + k x$ gives $A_{y\'} = X^{-k} A_y$ with $V$ and all local data unchanged).'
                 }
               />
@@ -176,7 +176,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               </li>
               <li>
                 <strong>
-                  <RichMath text={isJa ? '無限遠 $X = \\infty$（$b_i < 0,\\; z = X^{-1}$）' : 'Infinity $X = \\infty$ ($b_i < 0,\\; z = X^{-1}$)'} />
+                  <RichMath text={isJa ? '無限遠点 $X = \\infty$（$b_i < 0,\\; z = X^{-1}$）' : 'Infinity $X = \\infty$ ($b_i < 0,\\; z = X^{-1}$)'} />
                 </strong>
                 ：{isJa ? '完備化が ' : 'Formal completion isomorphic to '}
                 <MathTex tex={`\\bigoplus_{b_i < 0} {\\big(\\mathcal A/\\mathcal A(Z_{\\beta_i} - t_i)\\big)^{\\wedge}_{\\ge b_i}}^{\\oplus d_i}`} />
@@ -202,7 +202,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
                 <RichMath
                   text={
                     isJa
-                      ? '$X = t_i^{\\pm 1}$ で $A_y$ の相対 Smith 指数が $(\\pm 1)^{d_i},\\; 0^{r - d_i}$（複号同順）、他の有限非零点で正則可逆（$y$ に依らず不変）。'
+                      ? '$X = t_i^{\\pm 1}$ で $A_y$ の相対 Smith 指数が $(\\pm 1)^{d_i},\\; 0^{r - d_i}$（複号同順）、他の有限非零点で正則かつ可逆（$y$ によらず不変）。'
                       : '$X = t_i^{\\pm 1}$ with relative Smith exponents $(\\pm 1)^{d_i},\\; 0^{r - d_i}$ (matching signs) for $A_y$, regular invertible elsewhere (independent of $y$).'
                   }
                 />
@@ -212,7 +212,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
                 <RichMath
                   text={
                     isJa
-                      ? '任意の非零真の不変飽和部分束 $V_E \\subset V$ で $\\deg V_E / \\operatorname{rk} V_E < 1/r$（$0 \\le e \\le d,\\; e \\ne 0, d,\\; \\sum_i e_i v_i = 0 \\implies \\prod_{i=1}^m (-t_i)^{-e_i} \\notin q^{\\mathbb Z_{>0}}$ で自動成立）。'
+                      ? '任意の $0$ でない真の不変飽和部分束 $V_E \\subset V$ で $\\deg V_E / \\operatorname{rk} V_E < 1/r$（$0 \\le e \\le d,\\; e \\ne 0, d,\\; \\sum_i e_i v_i = 0 \\implies \\prod_{i=1}^m (-t_i)^{-e_i} \\notin q^{\\mathbb Z_{>0}}$ で自動成立）。'
                       : 'For every proper nonzero invariant saturated subbundle $V_E \\subset V$: $\\deg V_E / \\operatorname{rk} V_E < 1/r$ (automatic whenever $0 \\le e \\le d,\\; e \\ne 0, d,\\; \\sum_i e_i v_i = 0 \\implies \\prod_{i=1}^m (-t_i)^{-e_i} \\notin q^{\\mathbb Z_{>0}}$).'
                   }
                 />
@@ -232,7 +232,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '5. 密開集合上の分裂型と $\\operatorname{Hilb}^g(U)$ 対応'
+                    ? '5. 稠密開集合上の分裂型と $\\operatorname{Hilb}^g(U)$ 対応'
                     : '5. Generic Splitting & $\\operatorname{Hilb}^g(U)$ Correspondence'
                 }
               />
@@ -241,7 +241,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '滑らかな分離的空間 $\\mathcal M_{\\mathrm{dR}}$（次元 $2g$）の密開集合 $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ 上では $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ であり、同じ周期の可換曲面内部 $U = Y \\setminus D$ の点のヒルベルトスキームと $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\}$ で同型（$g = 1$ では全域で $\\mathcal M_{\\mathrm{dR}} \\simeq U$）。'
+                    ? '滑らかな $2g$ 次元モジュライ空間 $\\mathcal M_{\\mathrm{dR}}$ の稠密開集合 $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ 上では $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ であり、同じ周期の可換曲面内部 $U = Y \\setminus D$ の点のヒルベルトスキームと $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\}$ で同型（$g = 1$ では全域で $\\mathcal M_{\\mathrm{dR}} \\simeq U$）。'
                     : 'On the dense open locus $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ of the smooth $2g$-dimensional moduli space $\\mathcal M_{\\mathrm{dR}}$, $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ and $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\} \\subset \\operatorname{Hilb}^g(U)$ (full isomorphism $\\mathcal M_{\\mathrm{dR}} \\simeq U$ for $g = 1$).'
                 }
               />

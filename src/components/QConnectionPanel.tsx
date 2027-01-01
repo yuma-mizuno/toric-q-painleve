@@ -312,7 +312,7 @@ export function QConnectionPanel({
             {q.f > 0 && (
               <span className="kpi-val-sub">
                 {lang === 'ja'
-                  ? `(${q.fZeroCount} 零 / ${q.fPoleCount} 極)`
+                  ? `(零点 ${q.fZeroCount} / 極 ${q.fPoleCount})`
                   : `(${q.fZeroCount} zero / ${q.fPoleCount} pole)`}
               </span>
             )}
