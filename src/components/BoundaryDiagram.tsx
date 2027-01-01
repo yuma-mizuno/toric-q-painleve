@@ -63,6 +63,10 @@ export function BoundaryDiagram({
   }
   const totalLen = lengths[samples];
 
+  const nodeR = Math.min(10.5, Math.max(6.2, (totalLen / n) * 0.42));
+  const labelFont = nodeR < 8.5 ? 9.5 : 11;
+  const labelOffset = nodeR + 8.5;
+
   const nodes = squares.map((sq, idx) => {
     const target = (totalLen * idx) / n;
     let lo = 0, hi = samples;
@@ -77,8 +81,8 @@ export function BoundaryDiagram({
     const nx = -Math.cos(theta) / rx;
     const ny = -Math.sin(theta) / ry;
     const norm = Math.hypot(nx, ny) || 1;
-    const lx = x + (nx / norm) * 19;
-    const ly = y + (ny / norm) * 19;
+    const lx = x + (nx / norm) * labelOffset;
+    const ly = y + (ny / norm) * labelOffset;
     return { x, y, lx, ly, sq, cnt: counts[idx] || 0 };
   });
 
@@ -92,18 +96,18 @@ export function BoundaryDiagram({
             <circle
               cx={nd.x}
               cy={nd.y}
-              r="10.5"
+              r={nodeR}
               fill={isMinus2 ? 'var(--y-surface)' : 'var(--y-panel-strong)'}
               stroke="var(--y-text-strong)"
               strokeWidth="1.4"
             />
             {!isMinus2 && (
-              <text x={nd.x} y={nd.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--y-text-strong)">
+              <text x={nd.x} y={nd.y + labelFont * 0.36} textAnchor="middle" fontSize={labelFont} fontWeight="700" fill="var(--y-text-strong)">
                 {-nd.sq}
               </text>
             )}
             {nd.cnt > 0 && (
-              <text x={nd.lx} y={nd.ly + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--y-accent-strong)">
+              <text x={nd.lx} y={nd.ly + labelFont * 0.36} textAnchor="middle" fontSize={labelFont} fontWeight="700" fill="var(--y-accent-strong)">
                 {nd.cnt}
               </text>
             )}

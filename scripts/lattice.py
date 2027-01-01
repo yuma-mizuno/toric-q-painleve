@@ -308,10 +308,18 @@ def boundary_cycle(L, C, g):
         return tuple(dot(c, c) for c in C), (0,)*len(C)
     counts = [0]*len(C)
     for e in exceptional(L, g):
-        hits = [dot(e, c) for c in C]
-        if min(hits) >= 0:
-            assert sum(hits) == 1
-            counts[hits.index(1)] += 1
+        hit = -1
+        for idx, c in enumerate(C):
+            d = dot(e, c)
+            if d < 0 or (d > 0 and (d != 1 or hit != -1)):
+                hit = -2
+                break
+            if d == 1:
+                hit = idx
+        if hit >= 0:
+            counts[hit] += 1
+        elif hit == -1:
+            raise AssertionError("Exceptional curve with D.E = 1 had zero hits")
     cycle = [(dot(c, c), k) for c, k in zip(C, counts)]
     return min(tuple(zip(*(z[i:]+z[:i]))) for z in (cycle, cycle[::-1])
                for i in range(len(z)))

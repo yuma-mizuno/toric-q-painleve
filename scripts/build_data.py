@@ -12,8 +12,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
+import time
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from math import atan2, gcd, isqrt, tau
 from pathlib import Path
 
@@ -110,15 +113,9 @@ def format_L(L: list[int] | tuple[int, ...]) -> str:
     return f"{head}; " + ", ".join(runs)
 
 
-def build_catalogue(seeds_path: Path, out_dir: Path) -> None:
-    assert __debug__, "Run Python without -O so all mathematical assertions are checked."
-    with seeds_path.open("r", encoding="utf-8-sig", newline="") as f:
-        raw_rows = list(csv.DictReader(f))
-
-    records = []
-    matrices_all: dict[str, dict] = {}
-
-    for row in labelled(raw_rows):
+def _process_chunk(rows: list[dict[str, str]]):
+    out = []
+    for row in rows:
         g = int(row.get("genus", 1))
         seed = [tuple(map(int, a.split())) for a in row["seed"].split("|")]
         assert g >= 1, f"Invalid genus {g} for {row['id']}"
@@ -184,9 +181,18 @@ def build_catalogue(seeds_path: Path, out_dir: Path) -> None:
         counts = [0] * n
         if g > 1:
             for x in exceptional(L, g):
-                hits = [dot(x, c) for c in C]
-                if min(hits) >= 0:
-                    counts[hits.index(1)] += 1
+                hit = -1
+                for idx, c in enumerate(C):
+                    d = dot(x, c)
+                    if d < 0 or (d > 0 and (d != 1 or hit != -1)):
+                        hit = -2
+                        break
+                    if d == 1:
+                        hit = idx
+                if hit >= 0:
+                    counts[hit] += 1
+                elif hit == -1:
+                    raise AssertionError("Exceptional curve with D.E = 1 had zero hits")
 
         perm = next(
             p
@@ -198,7 +204,6 @@ def build_catalogue(seeds_path: Path, out_dir: Path) -> None:
         )
 
         tag = row["id"]
-        assert tag not in matrices_all, f"Duplicate id {tag}"
         ident = identity(g, L, C, s)
         sort_key = key + (ident,)
 
@@ -212,34 +217,58 @@ def build_catalogue(seeds_path: Path, out_dir: Path) -> None:
             "T_basis": U,
             "T_gram": T,
         }
-        matrices_all[tag] = mat_record
+        entry = {
+            "id": tag,
+            "g": g,
+            "rho": len(L),
+            "n": n,
+            "m": len(seed),
+            "s": s,
+            "sq": list(b_sq),
+            "cnt": list(e_cnt),
+            "roots": typ,
+            "rkR": rk,
+            "detR": disc,
+            "rkQ": len(Q),
+            "rkT": len(T),
+            "detT": detT,
+            "h": glue,
+            "L": list(L),
+            "Ltex": format_L(L),
+            "seed": [list(v) for v in seed],
+            "disp": choose_display_basis(seed),
+        }
+        out.append((sort_key, entry, mat_record))
+    return out
 
-        records.append(
-            (
-                sort_key,
-                {
-                    "id": tag,
-                    "g": g,
-                    "rho": len(L),
-                    "n": n,
-                    "m": len(seed),
-                    "s": s,
-                    "sq": list(b_sq),
-                    "cnt": list(e_cnt),
-                    "roots": typ,
-                    "rkR": rk,
-                    "detR": disc,
-                    "rkQ": len(Q),
-                    "rkT": len(T),
-                    "detT": detT,
-                    "h": glue,
-                    "L": list(L),
-                    "Ltex": format_L(L),
-                    "seed": [list(v) for v in seed],
-                    "disp": choose_display_basis(seed),
-                },
-            )
-        )
+
+def build_catalogue(seeds_path: Path, out_dir: Path, workers: int | None = None) -> None:
+    assert __debug__, "Run Python without -O so all mathematical assertions are checked."
+    t0 = time.perf_counter()
+    with seeds_path.open("r", encoding="utf-8-sig", newline="") as f:
+        raw_rows = list(csv.DictReader(f))
+
+    labelled_rows = list(labelled(raw_rows))
+    n_workers = workers if workers is not None else max(1, os.cpu_count() or 1)
+
+    records = []
+    matrices_all: dict[str, dict] = {}
+
+    if n_workers <= 1 or len(labelled_rows) < 200:
+        chunks = [labelled_rows]
+        results = [_process_chunk(chunks[0])]
+    else:
+        chunk_size = max(50, min(200, len(labelled_rows) // (n_workers * 3) + 1))
+        chunks = [labelled_rows[i : i + chunk_size] for i in range(0, len(labelled_rows), chunk_size)]
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            results = list(pool.map(_process_chunk, chunks))
+
+    for chunk_out in results:
+        for sort_key, entry, mat_record in chunk_out:
+            tag = entry["id"]
+            assert tag not in matrices_all, f"Duplicate id {tag}"
+            matrices_all[tag] = mat_record
+            records.append((sort_key, entry))
 
     records.sort(key=lambda item: item[0])
     idents = [item[0][-1] for item in records]
@@ -259,22 +288,24 @@ def build_catalogue(seeds_path: Path, out_dir: Path) -> None:
         json.dumps(entries, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"Wrote {len(entries)} classes -> {cat_path} ({cat_path.stat().st_size:,} bytes)")
+    elapsed = time.perf_counter() - t0
+    print(f"Wrote {len(entries):,} classes -> {cat_path} ({cat_path.stat().st_size:,} bytes) in {elapsed:.1f}s")
     for g in sorted(matrices_by_genus):
         p = out_dir / f"matrices-g{g}.json"
         p.write_text(
             json.dumps(matrices_by_genus[g], separators=(",", ":"), ensure_ascii=False),
             encoding="utf-8",
         )
-        print(f"  g={g}: {len(matrices_by_genus[g])} classes -> {p.name} ({p.stat().st_size:,} bytes)")
+        print(f"  g={g}: {len(matrices_by_genus[g]):,} classes -> {p.name} ({p.stat().st_size:,} bytes)")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=Path, default=DEFAULT_SEEDS, help="Path to seeds.csv")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory for JSON files")
+    parser.add_argument("--workers", type=int, default=None, help="Worker process count")
     args = parser.parse_args()
-    build_catalogue(args.seeds, args.out)
+    build_catalogue(args.seeds, args.out, workers=args.workers)
 
 
 if __name__ == "__main__":

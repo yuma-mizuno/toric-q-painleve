@@ -1,6 +1,8 @@
 """Assign persistent catalogue numbers independently of the presentation order."""
 import csv
+import os
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from functools import cmp_to_key
 from itertools import groupby
 from math import gcd
@@ -56,7 +58,7 @@ def entry_number(row):
 def labelled(rows):
     """Format the whole register at once, using one width per genus."""
     numbered = [(int(r['genus']), entry_number(r), r) for r in rows]
-    widths = defaultdict(lambda: 3)
+    widths = defaultdict(lambda: 2)
     for g, n, _ in numbered:
         widths[g] = max(widths[g], len(str(n)))
     for g, n, row in numbered:
@@ -92,12 +94,31 @@ def describe(row):
     return ident, key+(ident,), ' | '.join(' '.join(map(str, v)) for v in vs)
 
 
-def extend(previous, additions):
+def _describe_chunk(rows):
+    return [describe(row) for row in rows]
+
+
+def _describe_all(rows, workers=None):
+    rows = list(rows)
+    n_workers = workers if workers is not None else max(1, os.cpu_count() or 1)
+    if n_workers <= 1 or len(rows) < 400:
+        return [describe(row) for row in rows]
+    chunk_size = max(50, min(200, len(rows) // (n_workers * 3) + 1))
+    chunks = [rows[i : i + chunk_size] for i in range(0, len(rows), chunk_size)]
+    out = []
+    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for res in pool.map(_describe_chunk, chunks):
+            out.extend(res)
+    return out
+
+
+def extend(previous, additions, workers=None):
     """Keep the entire prior register. Allocate only genuinely new identities."""
+    previous = list(previous)
+    additions = list(additions)
     assigned, used, pending = {}, set(), {}
     last = defaultdict(int)
-    for row in previous:
-        ident, key, _ = describe(row)
+    for row, (ident, key, _) in zip(previous, _describe_all(previous, workers=workers)):
         g = ident[0]
         number = entry_number(row)
         if (g, number) in used or ident in assigned:
@@ -105,8 +126,7 @@ def extend(previous, additions):
         used.add((g, number))
         last[g] = max(last[g], number)
         assigned[ident] = (key, dict(genus=str(g), number=str(number), seed=row['seed']))
-    for row in additions:
-        ident, key, seed = describe(row)
+    for row, (ident, key, seed) in zip(additions, _describe_all(additions, workers=workers)):
         if row.get('number') or row.get('id'):
             if ident not in assigned or entry_number(row) != int(assigned[ident][1]['number']):
                 raise ValueError("Cannot assign an explicit new identifier")

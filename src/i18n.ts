@@ -5,7 +5,7 @@ export const STRINGS = {
     siteTitle: 'Toric $q$-Painlevé Catalogue',
     allGenus: '全種数',
     genus: (g: number) => `種数 ${g}`,
-    searchPlaceholder: 'ID (2-018)、根系 (D5, A5+A1)、L (4;2,1^10) で検索…',
+    searchPlaceholder: 'ID (2-18)、根系 (D5, A5+A1)、L (4;2,1^10) で検索…',
     clearFilters: '条件クリア',
     showingRange: (start: number, end: number, total: number) =>
       total === 0 ? '0 件' : `${start.toLocaleString()}–${end.toLocaleString()} / ${total.toLocaleString()} 類`,
@@ -106,7 +106,7 @@ export const STRINGS = {
     siteTitle: 'Toric $q$-Painlevé Catalogue',
     allGenus: 'All genera',
     genus: (g: number) => `Genus ${g}`,
-    searchPlaceholder: 'Search ID (2-018), roots (D5, A5+A1), L (4;2,1^10)…',
+    searchPlaceholder: 'Search ID (2-18), roots (D5, A5+A1), L (4;2,1^10)…',
     clearFilters: 'Clear',
     showingRange: (start: number, end: number, total: number) =>
       total === 0 ? '0 classes' : `${start.toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()}`,

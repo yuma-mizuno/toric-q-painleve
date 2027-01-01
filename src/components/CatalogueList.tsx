@@ -162,8 +162,10 @@ export function CatalogueList({
     });
     if (sortBy === 'catalogue' && sortDir === 'asc') return res;
     const sign = sortDir === 'asc' ? 1 : -1;
+    const cmpId = (a: CatalogueEntry, b: CatalogueEntry) =>
+      a.g - b.g || Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]);
     return [...res].sort((a, b) => {
-      if (sortBy === 'catalogue') return sign * a.id.localeCompare(b.id);
+      if (sortBy === 'catalogue') return sign * cmpId(a, b);
       let diff = 0;
       if (sortBy === 'rkR') diff = a.rkR - b.rkR || a.detR - b.detR;
       else if (sortBy === 'rho') diff = a.rho - b.rho;
@@ -171,7 +173,7 @@ export function CatalogueList({
       else if (sortBy === 'n') diff = a.n - b.n;
       else if (sortBy === 's') diff = a.s - b.s;
       else diff = a.detR - b.detR;
-      return diff !== 0 ? sign * diff : a.id.localeCompare(b.id);
+      return diff !== 0 ? sign * diff : cmpId(a, b);
     });
   }, [entries, genus, query, rhoFilter, rkRFilter, indexFilter, sortBy, sortDir]);
 
@@ -402,17 +404,17 @@ export function CatalogueList({
         <div className="table-wrap">
           <table className="cat-table">
             <colgroup>
-              <col style={{ width: 78 }} />
+              <col style={{ width: 88 }} />
               <col style={{ width: 44 }} />
-              <col style={{ width: 200 }} />
-              <col style={{ width: 52 }} />
-              <col style={{ width: 52 }} />
-              <col style={{ width: 52 }} />
-              <col style={{ width: 48 }} />
-              <col style={{ width: 158 }} />
-              <col style={{ width: 74 }} />
-              <col style={{ width: 74 }} />
-              <col style={{ width: 320 }} />
+              <col style={{ width: 190 }} />
+              <col style={{ width: 50 }} />
+              <col style={{ width: 50 }} />
+              <col style={{ width: 50 }} />
+              <col style={{ width: 46 }} />
+              <col style={{ width: 188 }} />
+              <col style={{ width: 70 }} />
+              <col style={{ width: 76 }} />
+              <col style={{ width: 460 }} />
             </colgroup>
             <thead>
               <tr>
