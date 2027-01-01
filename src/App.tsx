@@ -16,7 +16,7 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(readHashId);
-  const [lang, setLang] = useState<Lang>('ja');
+  const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<Theme>('light');
   const [notationOpen, setNotationOpen] = useState(false);
   const [listState, setListState] = useState<CatalogueListState>({
@@ -37,6 +37,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.yukiTheme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     const onHash = () => setSelectedId(readHashId());
@@ -101,11 +105,11 @@ export function App() {
             </span>
           </button>
           <div className="segmented" aria-label="Language">
-            <button aria-pressed={lang === 'ja'} onClick={() => setLang('ja')}>
-              日本語
-            </button>
             <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
               EN
+            </button>
+            <button aria-pressed={lang === 'ja'} onClick={() => setLang('ja')}>
+              日本語
             </button>
           </div>
           <button
