@@ -105,13 +105,12 @@ function intrinsicFormalBlock(v: VertexRole, isOrigin: boolean): string {
 }
 
 /**
- * Compute degree-1 toric q-connection data determined by a SINGLE primitive character x in M,
- * following AutoMath PR #1608 (principal-parts-and-toric-q-connections.md) &
- * ToricQConnectionsAndHilbertSchemes, using the V -> sigma^* V direction (A_y = F_y^{-1}).
+ * Compute toric q-connection data determined by a primitive character x in M,
+ * using the V -> sigma^* V direction A_y.
  *
  * Choosing a complement y = y_0 + k*x with det(x, y) = 1 is strictly auxiliary for
  * writing explicit coordinate expressions A_y (A_{y+kx} = X^{-k} A_y, a'_i = a_i + k b_i);
- * V, rank r, deg V = 1, vertical singularities X = xi_i, Smith exponents, and
+ * V, rank r, deg V = 1, vertical singularities, Smith exponents, and
  * A-module formal blocks depend ONLY on the primitive character x.
  */
 export function computeQConnection(
@@ -222,9 +221,8 @@ export function computeQConnection(
   const periodFactors = vertices.map((v) => tSym(v.j, -v.d)).join('\\,\\allowbreak ');
   const periodTex = `q = ${signStr}${periodFactors}`;
 
-  // 6. Determinant in origin & infinity charts of det V \cong O(1)
-  // Matches PR #1608: det F_y^(inf) = q * det F_y^(0), so for A_y = F_y^{-1}:
-  // det A_y^(0)(X) = q * C_inf * X^{u0} * prod_{a=-1}(X-t_j)^{d_j} / prod_{a=+1}(X-t_j^{-1})^{d_j}
+  // 6. Determinant in origin & infinity charts of det V \cong O(1):
+  // det A_y^(0)(X) = q * C_inf * X^{u0} * prod_{a=-1}(X-t_j)^{d_j} / prod_{a=+1}(X-t_j^{-1})^{d_j},
   // det A_y^(inf)(X) = q^{-1} det A_y^(0)(X).
   const hSign = Iinf.reduce((acc, v) => acc + (v.l - 1) * v.d, 0);
   const leadCoeff = (hSign % 2 ? '-' : '') + 'q\\,' + Iinf.map((v) => tSym(v.j, v.d)).join('\\,');

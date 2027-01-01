@@ -52,7 +52,7 @@ export function BoundaryDiagram({
   const rx = Math.min(72, 24 + 5.5 * n);
   const ry = Math.min(28, 13 + 2.1 * n);
 
-  // Sample arc-length parameterization clockwise from leftmost point (matching tables.py)
+  // Sample arc-length parameterization clockwise from leftmost point
   const samples = 360;
   const lengths = [0];
   const pt = (theta: number): [number, number] => [cx - rx * Math.cos(theta), cy - ry * Math.sin(theta)];
