@@ -1,6 +1,6 @@
 # Toric q-Painlevé Catalogue
 
-Interactive web catalogue of totally positive weighted toric seed mutation classes and their associated toric q-connections, boundary cycles, lattices, and Newton polygons.
+Interactive web catalogue of mutation classes of totally positive weighted seeds and their associated toric q-connections, boundary cycles, lattices, and Newton polygons.
 
 Live site: https://yuma-mizuno.github.io/toric-q-painleve/
 

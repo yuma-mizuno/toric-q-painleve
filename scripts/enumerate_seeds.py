@@ -1,4 +1,4 @@
-"""Enumerate all totally positive weighted toric seed mutation classes for g >= 2.
+"""Enumerate all mutation classes of totally positive weighted seeds for g >= 2.
 
 Standard library only (Python >= 3.10). Uses the finite reduced-marking and
 boundary-cycle enumeration together with boundary node blowup / toric-model
