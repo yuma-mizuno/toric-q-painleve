@@ -233,12 +233,11 @@ export function CatalogueList({
       : source;
 
     let sorted = res;
-    if (!(sortBy === 'catalogue' && sortDir === 'asc')) {
+    if (sortBy === 'catalogue') {
+      if (sortDir === 'desc') sorted = [...res].reverse();
+    } else {
       const sign = sortDir === 'asc' ? 1 : -1;
-      const cmpId = (a: CatalogueEntry, b: CatalogueEntry) =>
-        a.g - b.g || Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]);
       sorted = [...res].sort((a, b) => {
-        if (sortBy === 'catalogue') return sign * cmpId(a, b);
         let diff = 0;
         if (sortBy === 'rkR') diff = a.rkR - b.rkR || a.detR - b.detR;
         else if (sortBy === 'rho') diff = a.rho - b.rho;
@@ -246,7 +245,7 @@ export function CatalogueList({
         else if (sortBy === 'n') diff = a.n - b.n;
         else if (sortBy === 's') diff = a.s - b.s;
         else diff = a.detR - b.detR;
-        return diff !== 0 ? sign * diff : cmpId(a, b);
+        return diff !== 0 ? sign * diff : 0;
       });
     }
 

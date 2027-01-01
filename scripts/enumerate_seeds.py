@@ -8,6 +8,8 @@ numbers are preserved and new classes are numbered deterministically.
 Usage:
     python scripts/enumerate_seeds.py 6 7
     python scripts/enumerate_seeds.py 6 --dry-run
+    python scripts/enumerate_seeds.py --verify
+    python scripts/enumerate_seeds.py 2 3 4 5 --verify
 """
 from __future__ import annotations
 
@@ -243,18 +245,86 @@ def enumerate_genera(genera: list[int], max_steps: int = 4, workers: int | None 
     return all_rows
 
 
+def _count_marking_cycles(task: tuple[int, tuple[int, ...]]):
+    g, L = task
+    return g, L, cycles(L)
+
+
+def _registered_identities_chunk(rows: list[dict[str, str]]):
+    out = []
+    for row in rows:
+        g = int(row["genus"])
+        vs = [tuple(map(int, x.split())) for x in row["seed"].split("|")]
+        vs.sort(key=cmp_to_key(angle))
+        if sum(x * d for x, _, d in vs) or sum(y * d for _, y, d in vs):
+            raise AssertionError(f"Unbalanced registered seed: g={g} number={row.get('number')}")
+        L, C = geometry(vs, g)
+        out.append((g, L, reduced_cycle(L, C), row.get("number")))
+    return out
+
+
+def verify_register(seeds_path: Path, genera: list[int] | None = None, workers: int | None = None) -> None:
+    """Re-enumerate all reduced (L, C) for the selected genera and assert exact bijection with seeds.csv."""
+    if not __debug__:
+        raise RuntimeError("Run Python without -O so all mathematical assertions are checked.")
+    t0 = time.perf_counter()
+    with seeds_path.open("r", encoding="utf-8-sig", newline="") as f:
+        all_rows = list(csv.DictReader(f))
+    if not genera:
+        genera = sorted({int(r["genus"]) for r in all_rows if int(r["genus"]) >= 2})
+    target_set = set(genera)
+    target_rows = [r for r in all_rows if int(r["genus"]) in target_set]
+
+    n_workers = workers or max(1, os.cpu_count() or 1)
+    enum_tasks = [(g, L) for g in genera for L in markings(g)]
+    enumerated: dict[int, set[tuple[tuple[int, ...], tuple]]] = {g: set() for g in genera}
+    with ProcessPoolExecutor(max_workers=min(n_workers, max(1, len(enum_tasks)))) as pool:
+        for g, L, cs in pool.map(_count_marking_cycles, enum_tasks):
+            for C in cs:
+                enumerated[g].add((L, C))
+
+    chunk_size = max(50, min(250, len(target_rows) // (n_workers * 3) + 1))
+    chunks = [target_rows[i : i + chunk_size] for i in range(0, len(target_rows), chunk_size)]
+    registered: dict[int, set[tuple[tuple[int, ...], tuple]]] = {g: set() for g in genera}
+    with ProcessPoolExecutor(max_workers=min(n_workers, max(1, len(chunks)))) as pool:
+        for chunk_res in pool.map(_registered_identities_chunk, chunks):
+            for g, L, C, num in chunk_res:
+                key = (L, C)
+                if key in registered[g]:
+                    raise AssertionError(f"Duplicate registered class in g={g}, number={num}")
+                registered[g].add(key)
+
+    total = 0
+    for g in genera:
+        if enumerated[g] != registered[g]:
+            missing = len(enumerated[g] - registered[g])
+            extra = len(registered[g] - enumerated[g])
+            raise AssertionError(f"Mismatch in genus {g}: missing={missing}, extra={extra}")
+        total += len(registered[g])
+        print(f"Verified g={g}: {len(registered[g]):,} classes exact match", flush=True)
+    print(f"OK: verified {total:,} classes across g={genera} in {time.perf_counter() - t0:.1f}s", flush=True)
+
+
 def main() -> None:
-    assert __debug__, "Run Python without -O so all mathematical assertions are checked."
+    if not __debug__:
+        raise SystemExit("Error: run Python without -O so all mathematical assertions are checked.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("genera", type=int, nargs="+", help="Genera g >= 2 to enumerate")
+    parser.add_argument("genera", type=int, nargs="*", help="Genera g >= 2 to enumerate or verify")
     parser.add_argument("--seeds", type=Path, default=DEFAULT_SEEDS, help="Path to existing seeds.csv")
     parser.add_argument("--out", type=Path, default=None, help="Output CSV path (defaults to --seeds)")
     parser.add_argument("--max-steps", type=int, default=4, help="Maximum boundary node blowups")
     parser.add_argument("--workers", type=int, default=None, help="Worker process count")
     parser.add_argument("--dry-run", action="store_true", help="Enumerate and verify without writing seeds.csv")
+    parser.add_argument("--verify", action="store_true", help="Re-enumerate and check exact bijection with seeds.csv")
     args = parser.parse_args()
     if any(g < 2 for g in args.genera):
         parser.error("Only g >= 2 is supported by markings/cycles enumeration (g = 1 is the 10-class table).")
+
+    if args.verify:
+        verify_register(args.seeds, args.genera or None, workers=args.workers)
+        return
+    if not args.genera:
+        parser.error("Specify one or more genera g >= 2, or pass --verify.")
 
     t0 = time.perf_counter()
     additions = enumerate_genera(args.genera, max_steps=args.max_steps, workers=args.workers)

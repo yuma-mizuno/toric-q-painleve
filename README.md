@@ -25,6 +25,7 @@ All web catalogue data (`public/data/catalogue-meta.json`, `public/data/catalogu
 
 ```bash
 python scripts/build_data.py
+python scripts/enumerate_seeds.py --verify
 ```
 
 - `data/seeds.csv` — canonical representative registry (`genus,number,seed`)

@@ -219,7 +219,8 @@ def classify_roots(positive):
         types.append((name, n))
     assert 2 * len(positive) == sum(n * (n + 1) if t == 'A' else 2 * n * (n - 1) if t == 'D'
                                     else {6: 72, 7: 126, 8: 240}[n] for t, n in types)
-    return ('+'.join(t + str(n) for t, n in sorted(types, reverse=True)) or '0'), sorted(simple)
+    tmap = {'E': 0, 'D': 1, 'A': 2}
+    return ('+'.join(t + str(n) for t, n in sorted(types, key=lambda x: (-x[1], tmap[x[0]]))) or '0'), sorted(simple)
 
 
 def dynkin(L, C, g):
@@ -286,7 +287,8 @@ def dynkin_from_basis(G, basis):
         types.append((name, n))
     assert 2 * len(pos_set) == sum(n * (n + 1) if t == 'A' else 2 * n * (n - 1) if t == 'D'
                                    else {6: 72, 7: 126, 8: 240}[n] for t, n in types)
-    return ('+'.join(t + str(n) for t, n in sorted(types, reverse=True)) or '0'), sorted(simple)
+    tmap = {'E': 0, 'D': 1, 'A': 2}
+    return ('+'.join(t + str(n) for t, n in sorted(types, key=lambda x: (-x[1], tmap[x[0]]))) or '0'), sorted(simple)
 
 
 def root_sort_key(typ, rank_Q):

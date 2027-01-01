@@ -251,7 +251,8 @@ def _process_chunk(rows: list[dict[str, str]]):
 
 
 def build_catalogue(seeds_path: Path, out_dir: Path, workers: int | None = None) -> None:
-    assert __debug__, "Run Python without -O so all mathematical assertions are checked."
+    if not __debug__:
+        raise RuntimeError("Run Python without -O so all mathematical assertions are checked.")
     t0 = time.perf_counter()
     with seeds_path.open("r", encoding="utf-8-sig", newline="") as f:
         raw_rows = list(csv.DictReader(f))
@@ -344,6 +345,8 @@ def build_catalogue(seeds_path: Path, out_dir: Path, workers: int | None = None)
 
 
 def main() -> None:
+    if not __debug__:
+        raise SystemExit("Error: run Python without -O so all mathematical assertions are checked.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=Path, default=DEFAULT_SEEDS, help="Path to seeds.csv")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory for JSON files")
