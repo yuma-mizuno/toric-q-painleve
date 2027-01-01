@@ -1,0 +1,10 @@
+{
+  "design": "yuki",
+  "version": "1.1.0",
+  "files": [
+    "yuki-tokens.css",
+    "yuki-palette.ts"
+  ],
+  "source": "yuki-design skill (~/.codex/skills/yuki-design)",
+  "note": "Vendored copy. Change the design in the skill and reinstall; do not edit these files here."
+}
