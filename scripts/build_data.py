@@ -310,8 +310,8 @@ def build_catalogue(seeds_path: Path, out_dir: Path, workers: int | None = None)
             **{str(g): sorted({e["rho"] for e in entries_by_genus[g]}) for g in genera},
         },
         "rkROptions": {
-            "ALL": sorted({e["rkR"] for e in entries}, reverse=True),
-            **{str(g): sorted({e["rkR"] for e in entries_by_genus[g]}, reverse=True) for g in genera},
+            "ALL": sorted({e["rkR"] for e in entries}),
+            **{str(g): sorted({e["rkR"] for e in entries_by_genus[g]}) for g in genera},
         },
         "indexOptions": {
             "ALL": sorted({e["s"] for e in entries}),
