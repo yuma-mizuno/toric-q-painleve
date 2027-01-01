@@ -17,7 +17,7 @@ import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from functools import cmp_to_key, lru_cache
+from functools import cmp_to_key
 from itertools import combinations
 from math import isqrt
 from pathlib import Path
@@ -51,61 +51,88 @@ def markings(g: int):
                     yield (a, u, v) + tail
 
 
-def components(L: tuple[int, ...]):
-    """Enumerate x in L^perp with D.x = -b and x^2 = -2-b."""
+def next_components(
+    L: tuple[int, ...],
+    ties_set: frozenset[int],
+    wall: bool,
+    max_b: int,
+    min_b: int,
+    chain: tuple[tuple[int, ...], ...],
+):
+    """Enumerate x in L^perp with D.x = -b, x^2 = -2-b, dot(x, chain[-1]) = 1,
+    dot(x, chain[:-1]) = 0, honoring active ties, wall, and Cauchy-Schwarz pruning."""
     s = dot(L, L)
-    norm = [sum(x * x for x in L[i:]) for i in range(len(L) + 1)]
-    weights = [sum(L[i:]) for i in range(len(L) + 1)]
+    n_len = len(L)
+    norm = [sum(x * x for x in L[i:]) for i in range(n_len + 1)]
+    weights = [sum(L[i:]) for i in range(n_len + 1)]
+    upper_b = min(max_b, n_len - 10)
+    if upper_b < min_b:
+        return
 
-    def extend_vec(x: tuple[int, ...], total: int, squares: int, weighted: int):
+    tie_prev = [((i - 1) in ties_set) for i in range(n_len)]
+    k_c = len(chain)
+    c_norms = [[sum(c[t] * c[t] for t in range(i, n_len)) for i in range(n_len + 1)] for c in chain]
+    targets = [0] * (k_c - 1) + ([1] if k_c else [])
+
+    def extend_vec(x: tuple[int, ...], total: int, squares: int, weighted: int, needs: list[int]):
         i = len(x)
-        n = len(L) - i
-        if not n:
-            if total == squares == weighted == 0:
+        rem = n_len - i
+        if not rem:
+            if total == squares == weighted == 0 and all(nd == 0 for nd in needs):
                 yield x
             return
         w, v = weights[i], norm[i]
-        if total * total > n * squares or weighted * weighted > v * squares:
+        if total * total > rem * squares or weighted * weighted > v * squares:
             return
-        if v * total * total - 2 * w * total * weighted + n * weighted * weighted > squares * (n * v - w * w):
+        if v * total * total - 2 * w * total * weighted + rem * weighted * weighted > squares * (rem * v - w * w):
             return
-        for t in range(-isqrt(squares), isqrt(squares) + 1):
-            yield from extend_vec(x + (t,), total - t, squares - t * t, weighted - t * L[i])
+        for idx in range(k_c):
+            nd = needs[idx]
+            if nd * nd > c_norms[idx][i] * squares:
+                return
+        lim = isqrt(squares)
+        hi = min(lim, x[-1]) if tie_prev[i] else lim
+        lo = -lim
+        if wall and i == 3:
+            hi = min(hi, x[0] - x[1] - x[2])
+        if lo > hi:
+            return
+        if k_c:
+            for t in range(lo, hi + 1):
+                yield from extend_vec(
+                    x + (t,),
+                    total - t,
+                    squares - t * t,
+                    weighted - t * L[i],
+                    [needs[idx] - t * chain[idx][i] for idx in range(k_c)],
+                )
+        else:
+            for t in range(lo, hi + 1):
+                yield from extend_vec(x + (t,), total - t, squares - t * t, weighted - t * L[i], needs)
 
-    for b in range(len(L) - 9):
+    for b in range(min_b, upper_b + 1):
         bound = isqrt(norm[1] * (b + 2) // s)
         for u in range(-bound, bound + 1):
-            for x in extend_vec((u,), 3 * u + b, u * u + 2 + b, L[0] * u):
+            init_needs = [u * chain[idx][0] - targets[idx] for idx in range(k_c)]
+            for x in extend_vec((u,), 3 * u + b, u * u + 2 + b, L[0] * u, init_needs):
                 yield b, x
 
 
 def cycles(L: tuple[int, ...]):
     """Enumerate all canonical reduced boundary cycles for a reduced marking L."""
     D = (3,) + (1,) * (len(L) - 1)
-    candidates = tuple(components(L))
     result = {(D,)}
     ties = tuple(i for i in range(1, len(L) - 1) if L[i] == L[i + 1])
     wall = L[0] == sum(L[1:4])
-
-    @lru_cache(None)
-    def choices(cur_ties: tuple[int, ...], cur_wall: bool):
-        return [
-            (b, x)
-            for b, x in candidates
-            if all(x[i] >= x[i + 1] for i in cur_ties)
-            and (not cur_wall or x[0] >= sum(x[1:4]))
-        ]
+    max_budget = -dot(D, D)
 
     def search(chain, rest, budget: int, cur_ties: tuple[int, ...], cur_wall: bool):
         if chain:
             result.add(reduced_cycle(L, chain + (rest,)))
         if len(chain) == len(L) - 2:
             return
-        for b, x in choices(cur_ties, cur_wall):
-            if b > budget or (not chain and b == 0):
-                continue
-            if chain and (dot(x, chain[-1]) != 1 or any(dot(x, y) for y in chain[:-1])):
-                continue
+        min_b = 0 if chain else 1
+        for b, x in next_components(L, frozenset(cur_ties), cur_wall, budget, min_b, chain):
             search(
                 chain + (x,),
                 tuple(a - t for a, t in zip(rest, x)),
@@ -114,8 +141,7 @@ def cycles(L: tuple[int, ...]):
                 cur_wall and x[0] == sum(x[1:4]),
             )
 
-    search((), D, -dot(D, D), ties, wall)
-    choices.cache_clear()
+    search((), D, max_budget, ties, wall)
     return result
 
 

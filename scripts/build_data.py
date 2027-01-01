@@ -33,8 +33,8 @@ from lattice import (  # noqa: E402
     exceptional,
     geometry,
     kernel,
-    ordering,
     quotient_by_radical,
+    root_sort_key,
     short_basis,
 )
 from numbering import identity, labelled  # noqa: E402
@@ -175,9 +175,6 @@ def _process_chunk(rows: list[dict[str, str]]):
 
         assert rk == len(seed) - 3
 
-        key = ordering(row, model=(L, C), sym=(typ, len(roots), disc))
-        b_sq, e_cnt = key[-2], key[-1]
-
         counts = [0] * n
         if g > 1:
             for x in exceptional(L, g):
@@ -193,6 +190,17 @@ def _process_chunk(rows: list[dict[str, str]]):
                     counts[hit] += 1
                 elif hit == -1:
                     raise AssertionError("Exceptional curve with D.E = 1 had zero hits")
+            cycle_pairs = [(dot(c, c), k) for c, k in zip(C, counts)]
+            b_sq, e_cnt = min(
+                tuple(zip(*(z[i:] + z[:i])))
+                for z in (cycle_pairs, cycle_pairs[::-1])
+                for i in range(n)
+            )
+        else:
+            b_sq, e_cnt = tuple(dot(c, c) for c in C), (0,) * n
+
+        L_key = (-L[0], tuple(-x for x in L[1:]))
+        key = (g, len(L), L_key, -len(seed), s, root_sort_key(typ, len(roots)), disc, b_sq, e_cnt)
 
         perm = next(
             p
@@ -275,28 +283,64 @@ def build_catalogue(seeds_path: Path, out_dir: Path, workers: int | None = None)
     assert len(set(idents)) == len(idents), "Duplicate mutation classes detected!"
 
     entries = [item[1] for item in records]
+    entries_by_genus: dict[int, list[dict]] = defaultdict(list)
     matrices_by_genus: dict[int, dict[str, dict]] = defaultdict(dict)
     for e in entries:
+        entries_by_genus[e["g"]].append(e)
         matrices_by_genus[e["g"]][e["id"]] = matrices_all[e["id"]]
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old_bucket in out_dir.glob("matrices-g*.json"):
-        old_bucket.unlink()
+    for old_file in (
+        list(out_dir.glob("matrices-g*.json"))
+        + list(out_dir.glob("catalogue-g*.json"))
+        + [out_dir / "catalogue.json", out_dir / "catalogue-meta.json"]
+    ):
+        if old_file.exists():
+            old_file.unlink()
 
-    cat_path = out_dir / "catalogue.json"
-    cat_path.write_text(
-        json.dumps(entries, separators=(",", ":"), ensure_ascii=False),
+    genera = sorted(entries_by_genus)
+    meta = {
+        "genera": genera,
+        "total": len(entries),
+        "counts": {str(g): len(entries_by_genus[g]) for g in genera},
+        "firstId": {str(g): entries_by_genus[g][0]["id"] for g in genera},
+        "lastId": {str(g): entries_by_genus[g][-1]["id"] for g in genera},
+        "rhoOptions": {
+            "ALL": sorted({e["rho"] for e in entries}),
+            **{str(g): sorted({e["rho"] for e in entries_by_genus[g]}) for g in genera},
+        },
+        "rkROptions": {
+            "ALL": sorted({e["rkR"] for e in entries}, reverse=True),
+            **{str(g): sorted({e["rkR"] for e in entries_by_genus[g]}, reverse=True) for g in genera},
+        },
+        "indexOptions": {
+            "ALL": sorted({e["s"] for e in entries}),
+            **{str(g): sorted({e["s"] for e in entries_by_genus[g]}) for g in genera},
+        },
+    }
+
+    meta_path = out_dir / "catalogue-meta.json"
+    meta_path.write_text(
+        json.dumps(meta, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",
     )
     elapsed = time.perf_counter() - t0
-    print(f"Wrote {len(entries):,} classes -> {cat_path} ({cat_path.stat().st_size:,} bytes) in {elapsed:.1f}s")
-    for g in sorted(matrices_by_genus):
-        p = out_dir / f"matrices-g{g}.json"
-        p.write_text(
+    print(f"Wrote {len(entries):,} classes across g={genera[0]}..{genera[-1]} -> {meta_path.name} ({meta_path.stat().st_size:,} bytes) in {elapsed:.1f}s")
+    for g in genera:
+        cp = out_dir / f"catalogue-g{g}.json"
+        cp.write_text(
+            json.dumps(entries_by_genus[g], separators=(",", ":"), ensure_ascii=False),
+            encoding="utf-8",
+        )
+        mp = out_dir / f"matrices-g{g}.json"
+        mp.write_text(
             json.dumps(matrices_by_genus[g], separators=(",", ":"), ensure_ascii=False),
             encoding="utf-8",
         )
-        print(f"  g={g}: {len(matrices_by_genus[g]):,} classes -> {p.name} ({p.stat().st_size:,} bytes)")
+        print(
+            f"  g={g}: {len(entries_by_genus[g]):6,} classes -> "
+            f"{cp.name} ({cp.stat().st_size:,} B), {mp.name} ({mp.stat().st_size:,} B)"
+        )
 
 
 def main() -> None:

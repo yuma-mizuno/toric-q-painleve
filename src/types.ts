@@ -25,6 +25,17 @@ export interface CatalogueEntry {
   disp: Mat2;
 }
 
+export interface CatalogueMeta {
+  genera: number[];
+  total: number;
+  counts: Record<string, number>;
+  firstId: Record<string, string>;
+  lastId: Record<string, string>;
+  rhoOptions: Record<string, number[]>;
+  rkROptions: Record<string, number[]>;
+  indexOptions: Record<string, number[]>;
+}
+
 export interface MatrixRecord {
   L: number[];
   C: number[][];

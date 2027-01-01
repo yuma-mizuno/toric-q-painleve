@@ -63,9 +63,9 @@ export function BoundaryDiagram({
   }
   const totalLen = lengths[samples];
 
-  const nodeR = Math.min(10.5, Math.max(6.2, (totalLen / n) * 0.42));
-  const labelFont = nodeR < 8.5 ? 9.5 : 11;
-  const labelOffset = nodeR + 8.5;
+  const nodeR = Math.min(10.5, Math.max(5.4, (totalLen / n) * 0.42));
+  const labelFont = nodeR < 7 ? 8.2 : nodeR < 8.5 ? 9.5 : 11;
+  const labelOffset = nodeR + (nodeR < 7 ? 7.5 : 8.5);
 
   const nodes = squares.map((sq, idx) => {
     const target = (totalLen * idx) / n;

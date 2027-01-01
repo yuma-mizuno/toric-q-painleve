@@ -1,7 +1,8 @@
-import { useMemo, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useMemo, type Dispatch, type SetStateAction } from 'react';
 import type {
   CatalogueEntry,
   CatalogueListState,
+  CatalogueMeta,
   CatalogueSortDir,
   CatalogueSortKey,
   FanMode,
@@ -14,7 +15,9 @@ import { PolygonDiagram } from './PolygonDiagram';
 import { MathTex } from './MathTex';
 
 interface CatalogueListProps {
-  entries: CatalogueEntry[];
+  meta: CatalogueMeta;
+  buckets: Record<number, CatalogueEntry[]>;
+  ensureGenera: (gs: number[]) => void;
   lang: Lang;
   state: CatalogueListState;
   onChangeState: Dispatch<SetStateAction<CatalogueListState>>;
@@ -87,7 +90,9 @@ function matchesSearch(e: CatalogueEntry, rawQuery: string): boolean {
 }
 
 export function CatalogueList({
-  entries,
+  meta,
+  buckets,
+  ensureGenera,
   lang,
   state,
   onChangeState,
@@ -110,38 +115,11 @@ export function CatalogueList({
   const patch = (partial: Partial<CatalogueListState>) =>
     onChangeState((prev) => ({ ...prev, ...partial }));
 
-  const { availableGenera, genusCounts } = useMemo(() => {
-    const counts: Record<number, number> = {};
-    for (const e of entries) counts[e.g] = (counts[e.g] || 0) + 1;
-    const genera = Object.keys(counts)
-      .map(Number)
-      .sort((a, b) => a - b);
-    return { availableGenera: genera, genusCounts: counts };
-  }, [entries]);
-
-  const rhoOptions = useMemo(() => {
-    const set = new Set<number>();
-    for (const e of entries) {
-      if (genus === 'ALL' || e.g === genus) set.add(e.rho);
-    }
-    return Array.from(set).sort((a, b) => a - b);
-  }, [entries, genus]);
-
-  const rkROptions = useMemo(() => {
-    const set = new Set<number>();
-    for (const e of entries) {
-      if (genus === 'ALL' || e.g === genus) set.add(e.rkR);
-    }
-    return Array.from(set).sort((a, b) => b - a);
-  }, [entries, genus]);
-
-  const indexOptions = useMemo(() => {
-    const set = new Set<number>();
-    for (const e of entries) {
-      if (genus === 'ALL' || e.g === genus) set.add(e.s);
-    }
-    return Array.from(set).sort((a, b) => a - b);
-  }, [entries, genus]);
+  const availableGenera = meta.genera;
+  const genusKey = genus === 'ALL' ? 'ALL' : String(genus);
+  const rhoOptions = meta.rhoOptions[genusKey] ?? [];
+  const rkROptions = meta.rkROptions[genusKey] ?? [];
+  const indexOptions = meta.indexOptions[genusKey] ?? [];
 
   const selectSort = (nextKey: CatalogueSortKey) => {
     onChangeState((prev) => ({
@@ -152,43 +130,156 @@ export function CatalogueList({
     }));
   };
 
-  const filtered = useMemo(() => {
-    const res = entries.filter((e) => {
-      if (genus !== 'ALL' && e.g !== genus) return false;
-      if (rhoFilter !== 'ALL' && e.rho !== Number(rhoFilter)) return false;
-      if (rkRFilter !== 'ALL' && e.rkR !== Number(rkRFilter)) return false;
-      if (indexFilter !== 'ALL' && e.s !== Number(indexFilter)) return false;
-      return matchesSearch(e, query);
-    });
-    if (sortBy === 'catalogue' && sortDir === 'asc') return res;
-    const sign = sortDir === 'asc' ? 1 : -1;
-    const cmpId = (a: CatalogueEntry, b: CatalogueEntry) =>
-      a.g - b.g || Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]);
-    return [...res].sort((a, b) => {
-      if (sortBy === 'catalogue') return sign * cmpId(a, b);
-      let diff = 0;
-      if (sortBy === 'rkR') diff = a.rkR - b.rkR || a.detR - b.detR;
-      else if (sortBy === 'rho') diff = a.rho - b.rho;
-      else if (sortBy === 'm') diff = a.m - b.m;
-      else if (sortBy === 'n') diff = a.n - b.n;
-      else if (sortBy === 's') diff = a.s - b.s;
-      else diff = a.detR - b.detR;
-      return diff !== 0 ? sign * diff : cmpId(a, b);
-    });
-  }, [entries, genus, query, rhoFilter, rkRFilter, indexFilter, sortBy, sortDir]);
-
-  const pageSize = viewMode === 'table' ? PAGE_SIZE_TABLE : PAGE_SIZE_GRID;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const safePage = Math.min(page, totalPages - 1);
-  const pageStart = filtered.length === 0 ? 0 : safePage * pageSize + 1;
-  const pageEnd = Math.min(filtered.length, (safePage + 1) * pageSize);
-  const pageItems = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
-
   const hasActiveFilter =
     query.trim() !== '' ||
     rkRFilter !== 'ALL' ||
     rhoFilter !== 'ALL' ||
     indexFilter !== 'ALL';
+
+  const pageSize = viewMode === 'table' ? PAGE_SIZE_TABLE : PAGE_SIZE_GRID;
+  const isFastAllCatalogue = genus === 'ALL' && !hasActiveFilter && sortBy === 'catalogue';
+
+  // Determine the exact minimal set of genus buckets needed for the current page / query
+  const { neededGenera, fastSliceSpecs } = useMemo(() => {
+    if (genus !== 'ALL') {
+      return { neededGenera: [genus], fastSliceSpecs: null };
+    }
+    if (!isFastAllCatalogue) {
+      return { neededGenera: availableGenera, fastSliceSpecs: null };
+    }
+    const total = meta.total;
+    const totalPgs = Math.max(1, Math.ceil(total / pageSize));
+    const safePg = Math.min(page, totalPgs - 1);
+    const startIdx = safePg * pageSize;
+    const endIdx = Math.min(total, startIdx + pageSize);
+    const ordered = sortDir === 'asc' ? availableGenera : [...availableGenera].reverse();
+    const specs: Array<{ g: number; localStart: number; localEnd: number; reversed: boolean }> = [];
+    let offset = 0;
+    for (const g of ordered) {
+      const cnt = meta.counts[String(g)] ?? 0;
+      const gStart = offset;
+      const gEnd = offset + cnt;
+      if (gEnd > startIdx && gStart < endIdx) {
+        const overlapStart = Math.max(startIdx, gStart) - gStart;
+        const overlapEnd = Math.min(endIdx, gEnd) - gStart;
+        specs.push({ g, localStart: overlapStart, localEnd: overlapEnd, reversed: sortDir === 'desc' });
+      }
+      offset = gEnd;
+    }
+    return { neededGenera: specs.map((s) => s.g), fastSliceSpecs: specs };
+  }, [genus, isFastAllCatalogue, availableGenera, meta, pageSize, page, sortDir]);
+
+  const neededKey = neededGenera.join(',');
+  useEffect(() => {
+    ensureGenera(neededGenera);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [neededKey, ensureGenera]);
+
+  const isBucketLoading = neededGenera.some((g) => !buckets[g]);
+
+  const { filteredCount, totalPages, safePage, pageStart, pageEnd, pageItems } = useMemo(() => {
+    if (isFastAllCatalogue && fastSliceSpecs) {
+      const total = meta.total;
+      const tPages = Math.max(1, Math.ceil(total / pageSize));
+      const sPage = Math.min(page, tPages - 1);
+      const pStart = total === 0 ? 0 : sPage * pageSize + 1;
+      const pEnd = Math.min(total, (sPage + 1) * pageSize);
+      const items: CatalogueEntry[] = [];
+      if (!isBucketLoading) {
+        for (const sp of fastSliceSpecs) {
+          const list = buckets[sp.g] ?? [];
+          if (!sp.reversed) {
+            for (let i = sp.localStart; i < sp.localEnd; i++) items.push(list[i]);
+          } else {
+            const len = list.length;
+            for (let i = sp.localStart; i < sp.localEnd; i++) items.push(list[len - 1 - i]);
+          }
+        }
+      }
+      return {
+        filteredCount: total,
+        totalPages: tPages,
+        safePage: sPage,
+        pageStart: pStart,
+        pageEnd: pEnd,
+        pageItems: items,
+      };
+    }
+
+    if (isBucketLoading) {
+      const scopeTotal = genus === 'ALL' ? meta.total : (meta.counts[String(genus)] ?? 0);
+      return {
+        filteredCount: scopeTotal,
+        totalPages: Math.max(1, Math.ceil(scopeTotal / pageSize)),
+        safePage: 0,
+        pageStart: 0,
+        pageEnd: 0,
+        pageItems: [] as CatalogueEntry[],
+      };
+    }
+
+    const source: CatalogueEntry[] =
+      genus === 'ALL'
+        ? availableGenera.flatMap((g) => buckets[g] ?? [])
+        : buckets[genus] ?? [];
+
+    const res = hasActiveFilter
+      ? source.filter((e) => {
+          if (rhoFilter !== 'ALL' && e.rho !== Number(rhoFilter)) return false;
+          if (rkRFilter !== 'ALL' && e.rkR !== Number(rkRFilter)) return false;
+          if (indexFilter !== 'ALL' && e.s !== Number(indexFilter)) return false;
+          return matchesSearch(e, query);
+        })
+      : source;
+
+    let sorted = res;
+    if (!(sortBy === 'catalogue' && sortDir === 'asc')) {
+      const sign = sortDir === 'asc' ? 1 : -1;
+      const cmpId = (a: CatalogueEntry, b: CatalogueEntry) =>
+        a.g - b.g || Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]);
+      sorted = [...res].sort((a, b) => {
+        if (sortBy === 'catalogue') return sign * cmpId(a, b);
+        let diff = 0;
+        if (sortBy === 'rkR') diff = a.rkR - b.rkR || a.detR - b.detR;
+        else if (sortBy === 'rho') diff = a.rho - b.rho;
+        else if (sortBy === 'm') diff = a.m - b.m;
+        else if (sortBy === 'n') diff = a.n - b.n;
+        else if (sortBy === 's') diff = a.s - b.s;
+        else diff = a.detR - b.detR;
+        return diff !== 0 ? sign * diff : cmpId(a, b);
+      });
+    }
+
+    const tPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+    const sPage = Math.min(page, tPages - 1);
+    const pStart = sorted.length === 0 ? 0 : sPage * pageSize + 1;
+    const pEnd = Math.min(sorted.length, (sPage + 1) * pageSize);
+    return {
+      filteredCount: sorted.length,
+      totalPages: tPages,
+      safePage: sPage,
+      pageStart: pStart,
+      pageEnd: pEnd,
+      pageItems: sorted.slice(sPage * pageSize, (sPage + 1) * pageSize),
+    };
+  }, [
+    isFastAllCatalogue,
+    fastSliceSpecs,
+    isBucketLoading,
+    meta,
+    buckets,
+    genus,
+    availableGenera,
+    hasActiveFilter,
+    rhoFilter,
+    rkRFilter,
+    indexFilter,
+    query,
+    sortBy,
+    sortDir,
+    pageSize,
+    page,
+  ]);
 
   const changeGenus = (g: number | 'ALL') => {
     patch({ genus: g, rhoFilter: 'ALL', rkRFilter: 'ALL', indexFilter: 'ALL', page: 0 });
@@ -244,7 +335,7 @@ export function CatalogueList({
           aria-pressed={genus === 'ALL'}
           onClick={() => changeGenus('ALL')}
         >
-          {tr.allGenus} ({entries.length.toLocaleString()})
+          {tr.allGenus} ({meta.total.toLocaleString()})
         </button>
         {availableGenera.map((g) => (
           <button
@@ -253,7 +344,7 @@ export function CatalogueList({
             aria-pressed={genus === g}
             onClick={() => changeGenus(g)}
           >
-            {tr.genus(g)} ({genusCounts[g]?.toLocaleString() ?? 0})
+            {tr.genus(g)} ({(meta.counts[String(g)] ?? 0).toLocaleString()})
           </button>
         ))}
       </div>
@@ -347,7 +438,7 @@ export function CatalogueList({
 
         <div className="filter-group" style={{ flexShrink: 0 }}>
           <span className="muted" style={{ fontSize: 13 }}>
-            {tr.showingCount(filtered.length, entries.length)}
+            {tr.showingCount(filteredCount, meta.total)}
           </span>
           <div className="segmented" aria-label="View mode">
             <button
@@ -379,7 +470,7 @@ export function CatalogueList({
         <div className="list-subbar" data-testid="top-pagination">
           <div className="list-subbar-left">
             <span className="muted pager-range-label">
-              {tr.showingRange(pageStart, pageEnd, filtered.length)}
+              {tr.showingRange(pageStart, pageEnd, filteredCount)}
             </span>
             {renderPagerControls()}
           </div>
@@ -399,8 +490,14 @@ export function CatalogueList({
         </div>
       )}
 
-      {/* Table View (fixed column layout: zero column jump across pages, horizontal scroll only when narrow) */}
-      {viewMode === 'table' ? (
+      {/* Loading state while fetching lazy genus bucket(s) */}
+      {isBucketLoading ? (
+        <div className="card" style={{ padding: 28, textAlign: 'center' }}>
+          <span className="muted">
+            {lang === 'ja' ? 'データを読み込み中…' : 'Loading catalogue data…'}
+          </span>
+        </div>
+      ) : viewMode === 'table' ? (
         <div className="table-wrap">
           <table className="cat-table">
             <colgroup>
@@ -548,7 +645,7 @@ export function CatalogueList({
       {totalPages > 1 && (
         <div className="pagination" data-testid="bottom-pagination">
           <span className="muted pager-range-label">
-            {tr.showingRange(pageStart, pageEnd, filtered.length)}
+            {tr.showingRange(pageStart, pageEnd, filteredCount)}
           </span>
           {renderPagerControls()}
         </div>

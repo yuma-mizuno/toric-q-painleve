@@ -421,7 +421,9 @@ export function EntryDetail({
                   </div>
                 </div>
                 <div className="inv-spec-cell">
-                  <span className="inv-spec-label">{tr.invIndex}</span>
+                  <span className="inv-spec-label">
+                    <RichMath text={tr.invIndex} />
+                  </span>
                   <div className="inv-spec-val">
                     <MathTex tex={`s = ${entry.s},\\; h = ${entry.h}`} />
                   </div>

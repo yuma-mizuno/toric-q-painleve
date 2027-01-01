@@ -221,12 +221,12 @@ select {
   display: inline-block;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
-  min-width: 184px;
+  min-width: 196px;
 }
 .pager-page-label {
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
-  min-width: 112px;
+  min-width: 124px;
   text-align: right;
 }
 
@@ -354,7 +354,7 @@ select {
 }
 .cat-table .sq-cell {
   font-size: 12.5px;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 .cat-table th {
   text-align: left;
