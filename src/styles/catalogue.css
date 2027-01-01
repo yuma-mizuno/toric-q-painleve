@@ -114,9 +114,10 @@ select {
 
 /* Mathematical term hover tips (only active when Tips mode is ON) */
 .tip-term {
-  display: inline-block;
-  border-bottom: 1px dotted var(--y-accent);
   cursor: help;
+}
+.tip-term:hover {
+  color: var(--y-accent-strong);
 }
 .tip-popover {
   position: fixed;
