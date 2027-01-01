@@ -1,6 +1,7 @@
 import type { Lang } from './types';
 
 export type TipKey =
+  | 'tipsBtn'
   | 'g'
   | 'L'
   | 'rho'
@@ -32,6 +33,10 @@ export type TipKey =
   | 'hilbert';
 
 const TIPS: Record<TipKey, { en: string; ja: string }> = {
+  tipsBtn: {
+    en: 'Toggle short hover explanations for mathematical terms and symbols.',
+    ja: '数学用語や記号にホバーしたときの簡潔な説明表示を切り替えます.',
+  },
   g: {
     en: 'Genus $g = 1 + L^2/2$; expected moduli dimension is $\\dim\\mathcal M_{\\mathrm{dR}} = 2g$.',
     ja: '種数 $g = 1 + L^2/2$. モジュライ空間の予想次元は $\\dim\\mathcal M_{\\mathrm{dR}} = 2g$.',

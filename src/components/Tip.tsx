@@ -29,7 +29,15 @@ interface PopPos {
   placement: 'above' | 'below';
 }
 
-export function Tip({ id, children }: { id: TipKey; children: ReactNode }) {
+export function Tip({
+  id,
+  unstyled = false,
+  children,
+}: {
+  id: TipKey;
+  unstyled?: boolean;
+  children: ReactNode;
+}) {
   const { enabled, lang } = useContext(TipsContext);
   const triggerRef = useRef<HTMLSpanElement | null>(null);
   const [pos, setPos] = useState<PopPos | null>(null);
@@ -61,8 +69,8 @@ export function Tip({ id, children }: { id: TipKey; children: ReactNode }) {
     <>
       <span
         ref={triggerRef}
-        className="tip-term"
-        tabIndex={0}
+        className={unstyled ? undefined : 'tip-term'}
+        tabIndex={unstyled ? undefined : 0}
         onMouseEnter={show}
         onMouseLeave={hide}
         onFocus={show}

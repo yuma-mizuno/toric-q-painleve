@@ -5,7 +5,7 @@ import { CatalogueList } from './components/CatalogueList';
 import { EntryDetail } from './components/EntryDetail';
 import { NotationModal } from './components/NotationModal';
 import { RichMath } from './components/MathTex';
-import { TipsProvider } from './components/Tip';
+import { Tip, TipsProvider } from './components/Tip';
 
 function readHashId(): string | null {
   const h = window.location.hash.replace(/^#\/?/, '').trim();
@@ -174,20 +174,22 @@ export function App() {
         </button>
 
         <div className="topbar-controls">
-          <button
-            className="btn btn-sm"
-            aria-pressed={tipsMode}
-            onClick={() => setTipsMode((prev) => !prev)}
-          >
-            <span className="btn-swap">
-              <span className={lang !== 'ja' ? 'is-hidden' : undefined} aria-hidden={lang !== 'ja'}>
-                {t('ja').tipsBtn}
+          <Tip id="tipsBtn" unstyled>
+            <button
+              className="btn btn-sm"
+              aria-pressed={tipsMode}
+              onClick={() => setTipsMode((prev) => !prev)}
+            >
+              <span className="btn-swap">
+                <span className={lang !== 'ja' ? 'is-hidden' : undefined} aria-hidden={lang !== 'ja'}>
+                  {t('ja').tipsBtn}
+                </span>
+                <span className={lang !== 'en' ? 'is-hidden' : undefined} aria-hidden={lang !== 'en'}>
+                  {t('en').tipsBtn}
+                </span>
               </span>
-              <span className={lang !== 'en' ? 'is-hidden' : undefined} aria-hidden={lang !== 'en'}>
-                {t('en').tipsBtn}
-              </span>
-            </span>
-          </button>
+            </button>
+          </Tip>
           <button className="btn btn-sm btn-accent" onClick={() => setNotationOpen(true)}>
             <span className="btn-swap">
               <span className={lang !== 'ja' ? 'is-hidden' : undefined} aria-hidden={lang !== 'ja'}>
