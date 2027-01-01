@@ -10,17 +10,22 @@ authors:
   - family-names: Mizuno
     given-names: Yuma
     affiliation: "School of Mathematical Sciences, University College Cork"
+    orcid: "https://orcid.org/0000-0001-8056-7477"
 keywords:
-  - q-Painlevé equations
-  - toric q-connections
   - cluster algebras
-  - weighted seeds
+  - q-Painlevé equations
+  - q-connections
   - toric geometry
-  - integrable systems
 references:
   - type: article
     title: "A catalogue of toric data for higher-dimensional q-Painlevé equations"
     authors:
       - family-names: Mizuno
         given-names: Yuma
+        orcid: "https://orcid.org/0000-0001-8056-7477"
     year: 2026
+    identifiers:
+      - type: other
+        value: "hexagon:2612.12194v1"
+        description: "Hexagon preprint identifier"
+    url: "https://hexagonmath.org/2612.12194v1"

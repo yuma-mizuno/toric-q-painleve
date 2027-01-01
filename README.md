@@ -46,7 +46,7 @@ Pushes to `main` automatically build and deploy `dist/` to GitHub Pages via `.gi
 Citation metadata is provided in `CITATION.cff` (and via GitHub's "Cite this repository" button).
 
 Accompanying paper:
-- Yuma Mizuno, *A catalogue of toric data for higher-dimensional q-Painlevé equations* (2026).
+- Yuma Mizuno, *A catalogue of toric data for higher-dimensional q-Painlevé equations* (2026), Hexagon preprint `hexagon:2612.12194v1`, https://hexagonmath.org/2612.12194v1.
 
 ## License
 
