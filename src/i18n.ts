@@ -96,6 +96,7 @@ export const STRINGS = {
     nightMode: 'ナイト',
     lightMode: 'ライト',
     notationBtn: '記号・規約',
+    tipsBtn: 'Tips',
     notationTag: (total: number) =>
       total > 0 ? `全 ${total.toLocaleString()} 類共通の定義・規約` : '共通の定義・規約',
     notationTitle: '記号・規約（量子トーラス・トーリック $q$-接続・$\\operatorname{Hilb}^g(U)$）',
@@ -199,6 +200,7 @@ export const STRINGS = {
     nightMode: 'Night',
     lightMode: 'Light',
     notationBtn: 'Notation',
+    tipsBtn: 'Tips',
     notationTag: (total: number) =>
       total > 0
         ? `Shared Definitions & Conventions (All ${total.toLocaleString()} Classes)`

@@ -5,6 +5,7 @@ import { CatalogueList } from './components/CatalogueList';
 import { EntryDetail } from './components/EntryDetail';
 import { NotationModal } from './components/NotationModal';
 import { RichMath } from './components/MathTex';
+import { TipsProvider } from './components/Tip';
 
 function readHashId(): string | null {
   const h = window.location.hash.replace(/^#\/?/, '').trim();
@@ -26,6 +27,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(readHashId);
   const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<Theme>('light');
+  const [tipsMode, setTipsMode] = useState(false);
   const [notationOpen, setNotationOpen] = useState(false);
   const [listState, setListState] = useState<CatalogueListState>({
     genus: 'ALL',
@@ -162,6 +164,7 @@ export function App() {
   }, [selectedId, meta, selectedGenus, buckets]);
 
   return (
+    <TipsProvider enabled={tipsMode} lang={lang}>
     <div className="app-shell">
       <header className="topbar">
         <button className="brand-btn" onClick={() => navigate(null)}>
@@ -171,6 +174,20 @@ export function App() {
         </button>
 
         <div className="topbar-controls">
+          <button
+            className="btn btn-sm"
+            aria-pressed={tipsMode}
+            onClick={() => setTipsMode((prev) => !prev)}
+          >
+            <span className="btn-swap">
+              <span className={lang !== 'ja' ? 'is-hidden' : undefined} aria-hidden={lang !== 'ja'}>
+                {t('ja').tipsBtn}
+              </span>
+              <span className={lang !== 'en' ? 'is-hidden' : undefined} aria-hidden={lang !== 'en'}>
+                {t('en').tipsBtn}
+              </span>
+            </span>
+          </button>
           <button className="btn btn-sm btn-accent" onClick={() => setNotationOpen(true)}>
             <span className="btn-swap">
               <span className={lang !== 'ja' ? 'is-hidden' : undefined} aria-hidden={lang !== 'ja'}>
@@ -303,5 +320,6 @@ export function App() {
         onClose={() => setNotationOpen(false)}
       />
     </div>
+    </TipsProvider>
   );
 }

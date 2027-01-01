@@ -13,6 +13,7 @@ import { t } from '../i18n';
 import { FanDiagram } from './FanDiagram';
 import { PolygonDiagram } from './PolygonDiagram';
 import { MathTex } from './MathTex';
+import { Tip } from './Tip';
 
 interface CatalogueListProps {
   meta: CatalogueMeta;
@@ -521,58 +522,58 @@ export function CatalogueList({
                   ID{sortArrow('catalogue')}
                 </th>
                 <th>
-                  <MathTex tex="g" />
+                  <Tip id="g"><MathTex tex="g" /></Tip>
                 </th>
                 <th>
-                  <MathTex tex="L" />
+                  <Tip id="L"><MathTex tex="L" /></Tip>
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 'rho' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('rho')}
                 >
-                  <MathTex tex={'\\rho'} />
+                  <Tip id="rho"><MathTex tex={'\\rho'} /></Tip>
                   {sortArrow('rho')}
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 'm' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('m')}
                 >
-                  <MathTex tex="m" />
+                  <Tip id="m"><MathTex tex="m" /></Tip>
                   {sortArrow('m')}
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 'n' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('n')}
                 >
-                  <MathTex tex="n" />
+                  <Tip id="n"><MathTex tex="n" /></Tip>
                   {sortArrow('n')}
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 's' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('s')}
                 >
-                  <MathTex tex="s" />
+                  <Tip id="s"><MathTex tex="s" /></Tip>
                   {sortArrow('s')}
                 </th>
                 <th>
-                  <MathTex tex={'\\Phi'} />
+                  <Tip id="roots"><MathTex tex={'\\Phi'} /></Tip>
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 'rkR' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('rkR')}
                 >
-                  <MathTex tex={'\\operatorname{rk} R'} />
+                  <Tip id="rkR"><MathTex tex={'\\operatorname{rk} R'} /></Tip>
                   {sortArrow('rkR')}
                 </th>
                 <th
                   className={`is-sortable ${sortBy === 'detR' ? 'is-sorted' : ''}`}
                   onClick={() => selectSort('detR')}
                 >
-                  <MathTex tex={'\\det R'} />
+                  <Tip id="detR"><MathTex tex={'\\det R'} /></Tip>
                   {sortArrow('detR')}
                 </th>
                 <th>
-                  <MathTex tex={'(-D_j^2)'} />
+                  <Tip id="sq"><MathTex tex={'(-D_j^2)'} /></Tip>
                 </th>
               </tr>
             </thead>

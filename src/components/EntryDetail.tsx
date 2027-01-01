@@ -22,6 +22,7 @@ import { FanDiagram, type MutationAnimInfo } from './FanDiagram';
 import { PolygonDiagram } from './PolygonDiagram';
 import { QConnectionPanel } from './QConnectionPanel';
 import { MathTex, RichMath } from './MathTex';
+import { Tip } from './Tip';
 
 interface EntryDetailProps {
   entry: CatalogueEntry;
@@ -387,7 +388,7 @@ export function EntryDetail({
               <div className="inv-spec-grid">
                 <div className="inv-spec-cell">
                   <span className="inv-spec-label">
-                    <RichMath text={tr.invLinearSystem} />
+                    <Tip id="L"><RichMath text={tr.invLinearSystem} /></Tip>
                   </span>
                   <div className="inv-spec-val">
                     <MathTex tex={`(${entry.Ltex})`} />
@@ -395,7 +396,7 @@ export function EntryDetail({
                 </div>
                 <div className="inv-spec-cell">
                   <span className="inv-spec-label">
-                    <RichMath text={tr.invRootSystem} />
+                    <Tip id="roots"><RichMath text={tr.invRootSystem} /></Tip>
                   </span>
                   <div className="inv-spec-val">
                     <MathTex
@@ -409,7 +410,7 @@ export function EntryDetail({
                 </div>
                 <div className="inv-spec-cell">
                   <span className="inv-spec-label">
-                    <RichMath text={tr.invLattices} />
+                    <Tip id="lattices"><RichMath text={tr.invLattices} /></Tip>
                   </span>
                   <div className="inv-spec-val inv-spec-stack">
                     <span>
@@ -422,7 +423,7 @@ export function EntryDetail({
                 </div>
                 <div className="inv-spec-cell">
                   <span className="inv-spec-label">
-                    <RichMath text={tr.invIndex} />
+                    <Tip id="indices"><RichMath text={tr.invIndex} /></Tip>
                   </span>
                   <div className="inv-spec-val">
                     <MathTex tex={`s = ${entry.s},\\; h = ${entry.h}`} />
@@ -435,7 +436,7 @@ export function EntryDetail({
             <div className="inv-card inv-card-gt">
               <div className="inv-card-head">
                 <span className="inv-card-title">
-                  <RichMath text={tr.invGramT} />
+                  <Tip id="gramT"><RichMath text={tr.invGramT} /></Tip>
                 </span>
                 <span className="inv-card-meta">
                   <MathTex
@@ -465,7 +466,9 @@ export function EntryDetail({
             {/* Slot 3: Fixed-width Boundary Cycle Card */}
             <div className="inv-card inv-card-boundary">
               <div className="inv-card-head">
-                <span className="inv-card-title">{tr.boundaryTitle}</span>
+                <span className="inv-card-title">
+                  <Tip id="boundary">{tr.boundaryTitle}</Tip>
+                </span>
                 <span className="inv-card-meta">
                   <MathTex tex={`n = ${entry.n}`} />
                 </span>
@@ -682,7 +685,9 @@ export function EntryDetail({
             {/* Polygon Box */}
             <div className="diagram-box">
               <div className="diagram-box-head">
-                <span className="diagram-box-title">{tr.polygonTitle}</span>
+                <span className="diagram-box-title">
+                  <Tip id="polygon">{tr.polygonTitle}</Tip>
+                </span>
                 {isSquished && (
                   <button
                     className="btn btn-sm btn-accent"
@@ -719,7 +724,7 @@ export function EntryDetail({
                 <div className="poly-stat-row">
                   <div className="poly-stat-cell">
                     <span className="poly-stat-label">
-                      <RichMath text={tr.polyArea} />
+                      <Tip id="polyArea"><RichMath text={tr.polyArea} /></Tip>
                     </span>
                     <span className="poly-stat-val">
                       <MathTex tex={`${polygon.area}`} />
@@ -727,7 +732,7 @@ export function EntryDetail({
                   </div>
                   <div className="poly-stat-cell">
                     <span className="poly-stat-label">
-                      <RichMath text={tr.polyInt} />
+                      <Tip id="polyInt"><RichMath text={tr.polyInt} /></Tip>
                     </span>
                     <span className="poly-stat-val">
                       <MathTex tex={`${polygon.interiorLatticePoints}`} />
@@ -735,7 +740,7 @@ export function EntryDetail({
                   </div>
                   <div className="poly-stat-cell">
                     <span className="poly-stat-label">
-                      <RichMath text={tr.polyGenus} />
+                      <Tip id="g"><RichMath text={tr.polyGenus} /></Tip>
                     </span>
                     <span className="poly-stat-val">
                       <MathTex tex={`${polygon.genus}`} />

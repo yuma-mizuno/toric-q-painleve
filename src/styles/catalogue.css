@@ -112,6 +112,40 @@ select {
   color: var(--y-line-strong);
 }
 
+/* Mathematical term hover tips (only active when Tips mode is ON) */
+.tip-term {
+  display: inline-block;
+  border-bottom: 1px dotted var(--y-accent);
+  cursor: help;
+}
+.tip-popover {
+  position: fixed;
+  z-index: 1000;
+  max-width: 320px;
+  padding: 8px 11px;
+  border-radius: var(--y-radius-sm);
+  border: 1px solid var(--y-line-strong);
+  background: var(--y-surface);
+  color: var(--y-text);
+  box-shadow: var(--y-shadow);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+  pointer-events: none;
+}
+.tip-popover.is-above {
+  transform: translate(-50%, -100%);
+}
+.tip-popover.is-below {
+  transform: translate(-50%, 0);
+}
+.tip-popover .katex {
+  font-size: 1.05em;
+  color: var(--y-text-strong);
+}
+
 /* Top Bar — typographic double rule from Yuki ornament vocabulary */
 .topbar {
   display: flex;

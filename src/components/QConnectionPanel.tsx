@@ -4,6 +4,7 @@ import type { QConnectionData } from '../math/qConnection';
 import { normalizePrimitive, type NotableCharacter } from '../math/seed';
 import { t } from '../i18n';
 import { MathTex, RichMath } from './MathTex';
+import { Tip } from './Tip';
 
 interface QConnectionPanelProps {
   q: QConnectionData;
@@ -130,7 +131,7 @@ export function QConnectionPanel({
         </div>
 
         <span className="proj-row-label">
-          <RichMath text={tr.customChar} />
+          <Tip id="charX"><RichMath text={tr.customChar} /></Tip>
         </span>
         <div className="proj-row">
           <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
@@ -228,7 +229,7 @@ export function QConnectionPanel({
 
         {/* Complement Choice (coordinate gauge y = y_0 + k x) */}
         <span className="proj-row-label">
-          <RichMath text={tr.complementShift} />
+          <Tip id="complement"><RichMath text={tr.complementShift} /></Tip>
         </span>
         <div className="proj-row">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -277,13 +278,13 @@ export function QConnectionPanel({
       <div className="kpi-strip">
         <div className="kpi-card">
           <div className="kpi-label">
-            <RichMath text={tr.rankR} />
+            <Tip id="rankR"><RichMath text={tr.rankR} /></Tip>
           </div>
           <div className="kpi-val">{q.r}</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">
-            <RichMath text={tr.degVLabel} />
+            <Tip id="degV"><RichMath text={tr.degVLabel} /></Tip>
           </div>
           <div className="kpi-val">
             1
@@ -305,7 +306,7 @@ export function QConnectionPanel({
         </div>
         <div className="kpi-card">
           <div className="kpi-label">
-            <RichMath text={tr.verticalF} />
+            <Tip id="vertical"><RichMath text={tr.verticalF} /></Tip>
           </div>
           <div className="kpi-val">
             {q.f}
@@ -324,7 +325,9 @@ export function QConnectionPanel({
           )}
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">{tr.moduliLabel}</div>
+          <div className="kpi-label">
+            <Tip id="moduli">{tr.moduliLabel}</Tip>
+          </div>
           <div style={{ fontSize: 13.5, fontWeight: 600, marginTop: 5 }}>
             <MathTex tex={`\\dim\\mathcal M_{\\mathrm{dR}} = ${2 * genus},\\; \\gcd(d) = ${q.dGcd}`} />
           </div>
@@ -340,7 +343,7 @@ export function QConnectionPanel({
         <div className="qconn-block">
           <h4>
             <span className="role-pip" style={{ background: 'var(--y-origin)' }} />
-            <RichMath text={tr.originSection} />
+            <Tip id="origin"><RichMath text={tr.originSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.originIntrinsicTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -351,7 +354,7 @@ export function QConnectionPanel({
         <div className="qconn-block">
           <h4>
             <span className="role-pip" style={{ background: 'var(--y-inf)' }} />
-            <RichMath text={tr.infSection} />
+            <Tip id="infinity"><RichMath text={tr.infSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.infIntrinsicTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -362,7 +365,7 @@ export function QConnectionPanel({
         <div className="qconn-block is-wide">
           <h4>
             <span className="role-pip" style={{ background: 'var(--y-finite)' }} />
-            <RichMath text={tr.finiteSection} />
+            <Tip id="vertical"><RichMath text={tr.finiteSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.finiteSingTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -371,7 +374,7 @@ export function QConnectionPanel({
 
         <div className="qconn-block is-wide">
           <h4>
-            <RichMath text={tr.periodSection} />
+            <Tip id="period"><RichMath text={tr.periodSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.periodTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -380,7 +383,7 @@ export function QConnectionPanel({
 
         <div className="qconn-block is-wide">
           <h4>
-            <RichMath text={tr.detSection} />
+            <Tip id="det"><RichMath text={tr.detSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.detTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -390,7 +393,7 @@ export function QConnectionPanel({
 
         <div className="qconn-block is-wide">
           <h4>
-            <RichMath text={tr.localTypeSection} />
+            <Tip id="localType"><RichMath text={tr.localTypeSection} /></Tip>
           </h4>
           <div className="qconn-eq">
             <MathTex tex={q.localTypeTex} display activeJ={activeJ} onHoverJ={onHoverJ} onClickJ={onClickJ} />
@@ -399,7 +402,7 @@ export function QConnectionPanel({
 
         <div className="qconn-block is-wide">
           <h4>
-            <RichMath text={tr.hilbertSection} />
+            <Tip id="hilbert"><RichMath text={tr.hilbertSection} /></Tip>
           </h4>
           <div className="hilbert-row">
             <div className="hilbert-eqs">
