@@ -634,8 +634,12 @@ export function EntryDetail({
               <div className="fan-proj-bar">
                 <div className="fan-proj-readout">
                   <span className="fan-proj-label">{tr.projBarLabel}</span>
-                  <MathTex
-                    tex={`x = (${charXView[0]}, ${charXView[1]}),\\; r = ${qData.r},\\; f = ${qData.f}`}
+                  <RichMath
+                    text={
+                      lang === 'ja'
+                        ? `$x = (${charXView[0]}, ${charXView[1]}),\\; r = ${qData.r}$ · 垂直 ${qData.f}`
+                        : `$x = (${charXView[0]}, ${charXView[1]}),\\; r = ${qData.r}$ · ${qData.f} vertical`
+                    }
                   />
                   {qData.maxAbsB === 1 && qData.invalidVertical.length === 0 && (
                     <span className="badge">{tr.unramifiedTag}</span>

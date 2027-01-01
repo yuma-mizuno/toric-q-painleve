@@ -207,7 +207,7 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
             <div className="qconn-eq">
               <MathTex
                 display
-                tex={`\\begin{aligned} X &= q Z_x, \\quad b_i = x(v_i), \\quad r = \\sum_{b_i > 0} b_i d_i, \\\\ \\Lambda &= \\mathcal A_0 = R[X^{\\pm 1}], \\quad \\mathcal A_n = \\bigoplus_{\\det(x, m) = n} R Z_m \\end{aligned}`}
+                tex={`\\begin{aligned} X &= q Z_x, \\quad b_i = x(v_i), \\quad a_i = y(v_i), \\quad r = \\sum_{b_i > 0} b_i d_i, \\\\ \\Lambda &= \\mathcal A_0 = R[X^{\\pm 1}], \\quad \\mathcal A_n = \\bigoplus_{\\det(x, m) = n} R Z_m \\end{aligned}`}
               />
               <MathTex
                 display
@@ -276,9 +276,18 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
             <div className="qconn-eq" style={{ marginTop: 6 }}>
               <MathTex
                 display
-                tex={`\\begin{aligned} \\mathrm{Cyc}_{m,a}(\\gamma) &:= \\bigl(R[[u]],\\; A_y\\colon R((u)) \\xrightarrow{\\sim} \\sigma^* R((u))\\bigr), \\qquad R[[u]] = \\bigoplus_{h=0}^{m-1} R[[z]]u^h\\;(u^m = z), \\\\ A_y(u^h) &= c\\,u^{h-a}\\;\\bigl(0\\le h < m,\\; c^m = \\gamma,\\; R((z))\\text{${isJa ? '-線形' : '-linear'}},\\; \\sigma(z) = q^\\varepsilon z\\bigr), \\\\ m = 1 &\\implies \\mathrm{Cyc}_{1,a}(\\gamma) = \\bigl(R[[z]],\\; \\gamma z^{-a}\\bigr) \\end{aligned}`}
+                tex={`\\begin{aligned} \\mathrm{Cyc}_{m,a}(\\gamma) &:= \\bigl(R[[u]],\\; A_y\\colon R((u)) \\xrightarrow{\\sim} \\sigma^* R((u))\\bigr), \\qquad R[[u]] = \\bigoplus_{h=0}^{m-1} R[[z]]u^h\\;(u^m = z), \\\\ A_y(u^h) &= c\\,u^{h-a}\\;\\bigl(0\\le h < m,\\; c^m = \\gamma,\\; R((z))\\text{${isJa ? '-線形' : '-linear'}},\\; \\sigma(z) = q^\\varepsilon z\\bigr), \\\\ m = 1 &\\implies \\mathrm{Cyc}_{1,a}(\\gamma) = \\bigl(R[[z]],\\; \\gamma z^{-a}\\bigr) \\qquad (\\varepsilon = +1\\text{ at } X = 0,\\; \\varepsilon = -1\\text{ at } X = \\infty) \\end{aligned}`}
               />
             </div>
+            <p className="notation-p" style={{ marginTop: 8 }}>
+              <RichMath
+                text={
+                  isJa
+                    ? '$\\max_i |b_i| = 1$ のとき射影は不分岐である。$\\det A_y^{(0)}(X),\\; \\det A_y^{(\\infty)}(X) = q^{-1}\\det A_y^{(0)}(X)$ は $\\det V \\simeq \\mathcal O(1)$ の $X = 0, \\infty$ での自明化に関する行列式を表す。局所傾き型 $\\mathcal S_y = \\bigl([a_i/b_i\\,;\\, d_i] \\mid [a_i/(-b_i)\\,;\\, d_i] \\mid \\pm d_i\\bigr)$ は原点・無限遠点の各傾きと重み、および垂直特異点の符号付き重み（正が零点、負が極）をまとめたものである。'
+                    : 'The projection is unramified when $\\max_i |b_i| = 1$. The determinants $\\det A_y^{(0)}(X)$ and $\\det A_y^{(\\infty)}(X) = q^{-1}\\det A_y^{(0)}(X)$ are expressed in the standard $0 / \\infty$ trivializations of $\\det V \\simeq \\mathcal O(1)$. The local slope type $\\mathcal S_y = \\bigl([a_i/b_i\\,;\\, d_i] \\mid [a_i/(-b_i)\\,;\\, d_i] \\mid \\pm d_i\\bigr)$ collects the slopes and weights at $X = 0$ and $X = \\infty$ together with signed vertical multiplicities ($+d_i$ for zeros, $-d_i$ for poles).'
+                }
+              />
+            </p>
           </section>
 
           {/* 6. Generic Splitting & Hilbert Scheme */}
@@ -296,8 +305,8 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '滑らかな $2g$ 次元モジュライ空間 $\\mathcal M_{\\mathrm{dR}}$ の稠密開集合 $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ 上では $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ であり、同じ周期の可換曲面内部 $U = Y \\setminus D$ の点のヒルベルトスキームと $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\}$ で同型（$g = 1$ では全域で $\\mathcal M_{\\mathrm{dR}} \\simeq U$）。'
-                    : 'On the dense open locus $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ of the smooth $2g$-dimensional moduli space $\\mathcal M_{\\mathrm{dR}}$, $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ and $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\} \\subset \\operatorname{Hilb}^g(U)$ (full isomorphism $\\mathcal M_{\\mathrm{dR}} \\simeq U$ for $g = 1$).'
+                    ? '滑らかな $2g$ 次元モジュライ空間 $\\mathcal M_{\\mathrm{dR}}$ の稠密開集合 $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ 上では $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ であり、同じ周期の可換曲面内部 $U = Y \\setminus D$ の点のヒルベルトスキームと $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\}$ で同型（$g = 1$ では全域で $\\mathcal M_{\\mathrm{dR}} \\simeq U$）。スペクトル多角形 $\\Delta \\subset M_{\\mathbb R}$ は $(x, y)$ 座標で $P$ を $90^\\circ$ 回転して得られる双対格子多角形であり、特性方程式 $\\det(I - Y A_y(X)) = \\sum_{(i,j)\\in\\Delta} c_{i,j} X^i Y^j$ の単項式台を与える。'
+                    : 'On the dense open locus $\\mathcal M_{\\mathrm{dR}}^\\circ = \\{H^1(\\mathbb P^1, V(-\\infty)) = 0\\}$ of the smooth $2g$-dimensional moduli space $\\mathcal M_{\\mathrm{dR}}$, $V \\cong \\mathcal O(1) \\oplus \\mathcal O^{\\oplus(r-1)}$ and $\\mathcal M_{\\mathrm{dR}}^\\circ \\simeq \\mathcal H^\\circ = \\{Z \\in \\operatorname{Hilb}^g(U) : R\\Gamma(Y, I_Z(L - D)) = 0\\} \\subset \\operatorname{Hilb}^g(U)$ (full isomorphism $\\mathcal M_{\\mathrm{dR}} \\simeq U$ for $g = 1$). The spectral polygon $\\Delta \\subset M_{\\mathbb R}$ is obtained from $P$ by $90^\\circ$ rotation in the $(x, y)$ coordinates and gives the monomial support of $\\det(I - Y A_y(X)) = \\sum_{(i,j)\\in\\Delta} c_{i,j} X^i Y^j$.'
                 }
               />
             </p>

@@ -251,8 +251,8 @@ export function computeQConnection(
     '(V|_{R[[z]]},\\, A_y) \\simeq ' +
     (Iinf.length ? Iinf.map((v) => cyclicFormalBlock(v.j, v.l, v.a, v.d, -1)).join(' \\oplus ') : '\\varnothing');
 
-  // 8. Vertical / finite nonzero singularities (X = t_i for zeros, X = t_i^{-1} for poles; independent of y)
-  let finiteSingTex = '\\varnothing \\quad (f = 0)';
+  // 8. Vertical / finite nonzero singularities (t_i for zeros, t_i^{-1} for poles; independent of y)
+  let finiteSingTex = '\\varnothing';
   if (If.length > 0) {
     const distinctKinds = new Map<string, { sign: number; d: number; js: number[] }>();
     for (const v of If) {

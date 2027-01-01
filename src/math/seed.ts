@@ -548,15 +548,15 @@ export function findNotableCharacters(seed: Seed): NotableCharacter[] {
       a.minSpan - b.minSpan
   );
   if (byMaxF[0] && byMaxF[0].f > 0) {
-    pushUnique('maxF', `垂直特異点最多 ($f = ${byMaxF[0].f}$)`, `Max vertical ($f = ${byMaxF[0].f}$)`, byMaxF[0].x);
+    pushUnique('maxF', `垂直特異点最多 (${byMaxF[0].f})`, `Max vertical (${byMaxF[0].f})`, byMaxF[0].x);
   }
 
-  // 5. Transverse / No vertical singularities (f = 0)
+  // 5. Transverse / No vertical singularities
   const noVert = evaluated
     .filter((e) => e.f === 0)
     .sort((a, b) => a.r - b.r || a.minSpan - b.minSpan);
   if (noVert[0]) {
-    pushUnique('noF', `垂直特異点なし ($f = 0,\\; r = ${noVert[0].r}$)`, `No vertical ($f = 0,\\; r = ${noVert[0].r}$)`, noVert[0].x);
+    pushUnique('noF', `垂直特異点なし ($r = ${noVert[0].r}$)`, `No vertical ($r = ${noVert[0].r}$)`, noVert[0].x);
   }
 
   // 6. Every distinct ray direction of `seed` as a vertical (zero-preferring) projection
@@ -575,8 +575,8 @@ export function findNotableCharacters(seed: Seed): NotableCharacter[] {
   for (const rc of rayCands.slice(0, 8)) {
     pushUnique(
       `ray-${rc.d.b},${rc.d.a}`,
-      `$\\ker x \\ni (${rc.d.b},${rc.d.a})$ ($r=${rc.stats.r},\\; f=${rc.stats.f}$)`,
-      `$\\ker x \\ni (${rc.d.b},${rc.d.a})$ ($r=${rc.stats.r},\\; f=${rc.stats.f}$)`,
+      `$\\ker x \\ni (${rc.d.b},${rc.d.a})$ ($r=${rc.stats.r}$, 垂直 ${rc.stats.f})`,
+      `$\\ker x \\ni (${rc.d.b},${rc.d.a})$ ($r=${rc.stats.r}$, ${rc.stats.f} vert)`,
       rc.x
     );
   }
