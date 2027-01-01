@@ -122,8 +122,8 @@ export function NotationModal({ open, lang, totalClasses, onClose }: NotationMod
               <RichMath
                 text={
                   isJa
-                    ? '3. 原始指標 $x \\in M$ による次数 $1$ の $q$-接続（$V \\dashrightarrow \\sigma^* V$）'
-                    : '3. Degree-1 $q$-Connection by Primitive Character $x \\in M$ ($V \\dashrightarrow \\sigma^* V$)'
+                    ? '3. 原始指標 $x \\in M$ による $q$-接続（$V \\dashrightarrow \\sigma^* V$）'
+                    : '3. Toric $q$-Connection by Primitive Character $x \\in M$ ($V \\dashrightarrow \\sigma^* V$)'
                 }
               />
             </h4>

@@ -33,8 +33,8 @@ export const STRINGS = {
     layer1Title: '不変データ・境界・格子',
     layer2Tag: '第 2 層 · 代表元（変異 $\\mu_k$）で決まる幾何',
     layer2Title: '重み付き種子・扇・ニュートン多角形',
-    layer3Tag: '第 3 層 · 原始指標 $x \\in M$ で決まる次数 $1$ の $q$-接続',
-    layer3Title: '次数 $1$ のトーリック $q$-接続と局所データ',
+    layer3Tag: '第 3 層 · 原始指標 $x \\in M$ で決まる $q$-接続',
+    layer3Title: 'トーリック $q$-接続と局所データ',
     fanModeCircle: '円周上',
     fanModeLattice: '格子座標',
     fanModeUniform: '均等角',
@@ -98,7 +98,7 @@ export const STRINGS = {
     notationBtn: '記号・規約',
     notationTag: (total: number) =>
       total > 0 ? `全 ${total.toLocaleString()} 類共通の定義・規約` : '共通の定義・規約',
-    notationTitle: '記号・規約（量子トーラス・次数 $1$ の $q$-接続・$\\operatorname{Hilb}^g(U)$）',
+    notationTitle: '記号・規約（量子トーラス・トーリック $q$-接続・$\\operatorname{Hilb}^g(U)$）',
     closeModal: '閉じる',
   },
   en: {
@@ -133,8 +133,8 @@ export const STRINGS = {
     layer1Title: 'Invariants, Boundary & Lattices',
     layer2Tag: 'Layer 2 · Representative Geometry (varies under mutation $\\mu_k$)',
     layer2Title: 'Weighted Seed, Fan & Newton Polygon',
-    layer3Tag: 'Layer 3 · Degree-1 Toric $q$-Connection by Primitive Character $x \\in M$',
-    layer3Title: 'Degree-1 Toric $q$-Connection & Local Data',
+    layer3Tag: 'Layer 3 · Toric $q$-Connection by Primitive Character $x \\in M$',
+    layer3Title: 'Toric $q$-Connection & Local Data',
     fanModeCircle: 'Circle',
     fanModeLattice: 'Lattice',
     fanModeUniform: 'Uniform',
@@ -200,7 +200,7 @@ export const STRINGS = {
       total > 0
         ? `Shared Definitions & Conventions (All ${total.toLocaleString()} Classes)`
         : 'Shared Definitions & Conventions',
-    notationTitle: 'Notation & Conventions (Quantum Torus · Degree-1 $q$-Connection · $\\operatorname{Hilb}^g(U)$)',
+    notationTitle: 'Notation & Conventions (Quantum Torus · Toric $q$-Connection · $\\operatorname{Hilb}^g(U)$)',
     closeModal: 'Close',
   },
 } as const;
