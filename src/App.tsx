@@ -27,7 +27,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(readHashId);
   const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<Theme>('light');
-  const [tipsMode, setTipsMode] = useState(false);
+  const [tipsMode, setTipsMode] = useState(true);
   const [notationOpen, setNotationOpen] = useState(false);
   const [listState, setListState] = useState<CatalogueListState>({
     genus: 'ALL',
