@@ -3,7 +3,6 @@ import type { FanMode, Seed, Vec2 } from '../types';
 import {
   buildCharacterOrbit,
   canonicalComplement,
-  computeSmoothFan,
   det2,
   evalCharOnVec,
   groupDirections,
@@ -36,7 +35,6 @@ interface FanDiagramProps {
   characterOrbit?: CharacterOrbitItem[];
   lang?: 'ja' | 'en';
   showLabels?: boolean;
-  showSmoothFan?: boolean;
   compact?: boolean;
   width?: number;
   height?: number;
@@ -246,7 +244,6 @@ export function FanDiagram({
   characterOrbit,
   lang = 'ja',
   showLabels = false,
-  showSmoothFan = false,
   compact = false,
   width = 410,
   height = 330,
@@ -444,26 +441,11 @@ export function FanDiagram({
   const compY0 = useMemo(() => canonicalComplement(seed, charX, 0), [seed, charX]);
   const vertV = useMemo(() => verticalVectorForChar(charX), [charX]);
 
-  const smoothRays = useMemo(
-    () => (showSmoothFan && !compact ? computeSmoothFan(seed, 48) : null),
-    [seed, showSmoothFan, compact]
-  );
-
-  const emptyRays = useMemo(
-    () =>
-      smoothRays
-        ? smoothRays
-            .filter((r) => r.isEmpty)
-            .map((r) => ({ b: r.b, a: r.a, angle: Math.atan2(r.a, r.b) }))
-        : [],
-    [smoothRays]
-  );
-
   const uniformAngles = useMemo(() => {
     if (mode !== 'uniform') return null;
-    const all = [...dirs.map((d) => ({ b: d.b, a: d.a, angle: d.angle })), ...emptyRays];
+    const all = dirs.map((d) => ({ b: d.b, a: d.a, angle: d.angle }));
     return computeUniformAngles(all, charX, compY0);
-  }, [mode, dirs, emptyRays, charX, compY0]);
+  }, [mode, dirs, charX, compY0]);
 
   // =========================================================================
   // ANIMATION FRAME (320ms): Clicked vertex flips across origin, half-plane shears
@@ -762,8 +744,7 @@ export function FanDiagram({
   // LATTICE MODE (Primitive vectors on Z^2 grid)
   // =========================================================================
   if (mode === 'lattice') {
-    const allPts = [...dirs, ...emptyRays];
-    const vp = computeLatticeViewport(allPts, width, height, compact);
+    const vp = computeLatticeViewport(dirs, width, height, compact);
     const { minX, maxX, minY, maxY, ox, oy, scale } = vp;
     const px = (x: number) => ox + x * scale;
     const py = (y: number) => oy - y * scale;
@@ -853,20 +834,6 @@ export function FanDiagram({
             opacity={isDraggingKer ? '0.92' : '0.55'}
           />
         )}
-
-        {emptyRays.map((er, i) => (
-          <line
-            key={`er-${i}`}
-            x1={ox}
-            y1={oy}
-            x2={px(er.b)}
-            y2={py(er.a)}
-            stroke="var(--y-text-faint)"
-            strokeWidth="1"
-            strokeDasharray="3,3"
-            opacity="0.6"
-          />
-        ))}
 
         {dirs.map((dir) => {
           const x2 = px(dir.b);
@@ -1119,25 +1086,6 @@ export function FanDiagram({
         strokeWidth={mode === 'circle' ? 1.2 : 0.9}
         strokeDasharray={mode === 'uniform' ? '4,4' : undefined}
       />
-
-      {emptyRays.map((er, i) => {
-        const theta = getTheta(er.b, er.a);
-        const ux = Math.cos(theta);
-        const uy = -Math.sin(theta);
-        return (
-          <line
-            key={`er-${i}`}
-            x1={cx}
-            y1={cy}
-            x2={cx + ux * R}
-            y2={cy + uy * R}
-            stroke="var(--y-text-faint)"
-            strokeWidth="1"
-            strokeDasharray="3,3"
-            opacity="0.55"
-          />
-        );
-      })}
 
       {dirs.map((dir) => {
         const theta = getTheta(dir.b, dir.a);

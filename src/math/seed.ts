@@ -314,66 +314,6 @@ export function computePolygon(seed: Seed): PolygonData {
   };
 }
 
-export interface SmoothFanRay {
-  b: number;
-  a: number;
-  s: number;
-  centers: Array<{ j: number; d: number }>;
-  isEmpty: boolean;
-}
-
-/** Minimal smooth toric fan subdivision containing all primitive rays of the seed. */
-export function computeSmoothFan(seed: Seed, maxRays = 64): SmoothFanRay[] | null {
-  const dirs = groupDirections(seed);
-  if (dirs.length < 3) return null;
-  const verts: Vec2[] = dirs.map((d) => [d.b, d.a]);
-
-  const rays: Vec2[] = [];
-  const pushResolve = (v: Vec2, w: Vec2): boolean => {
-    let cur: Vec2 = v;
-    for (let guard = 0; guard < maxRays; guard++) {
-      rays.push(cur);
-      if (rays.length > maxRays) return false;
-      const k = det2(cur, w);
-      if (k <= 0) return false;
-      if (k === 1) return true;
-      let nextPt: Vec2 | null = null;
-      for (let j = 1; j < k; j++) {
-        const nx = j * cur[0] + w[0];
-        const ny = j * cur[1] + w[1];
-        if (nx % k === 0 && ny % k === 0) {
-          nextPt = [nx / k, ny / k];
-          break;
-        }
-      }
-      if (!nextPt) return false;
-      cur = nextPt;
-    }
-    return false;
-  };
-
-  for (let i = 0; i < verts.length; i++) {
-    const ok = pushResolve(verts[i], verts[(i + 1) % verts.length]);
-    if (!ok) return null;
-  }
-
-  const centerMap = new Map<string, Array<{ j: number; d: number }>>();
-  seed.forEach(([b, a, d], idx) => {
-    const k = `${b},${a}`;
-    const arr = centerMap.get(k) || [];
-    arr.push({ j: idx + 1, d });
-    centerMap.set(k, arr);
-  });
-
-  return rays.map((r, i) => {
-    const prev = rays[(i - 1 + rays.length) % rays.length];
-    const next = rays[(i + 1) % rays.length];
-    const centers = centerMap.get(`${r[0]},${r[1]}`) || [];
-    const s = -det2(prev, next) - centers.length;
-    return { b: r[0], a: r[1], s, centers, isEmpty: centers.length === 0 };
-  });
-}
-
 /**
  * Fast 2D unimodular visual reduction (Lagrange/Gauss reduction + angular-gap refinement).
  * Purely visual for Layer 2 so repeated mutations never visually collapse the fan or polygon.

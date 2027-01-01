@@ -64,7 +64,6 @@ export function EntryDetail({
   // Display preferences
   const [fanMode, setFanMode] = useState<FanMode>('circle');
   const [showLabels, setShowLabels] = useState<boolean>(true);
-  const [showSmoothFan, setShowSmoothFan] = useState<boolean>(false);
   const [autoReduce, setAutoReduce] = useState<boolean>(false);
   const [polyReducedOverride, setPolyReducedOverride] = useState<boolean>(false);
 
@@ -597,13 +596,6 @@ export function EntryDetail({
                   >
                     {tr.showLabels}
                   </button>
-                  <button
-                    className="btn btn-sm"
-                    aria-pressed={showSmoothFan}
-                    onClick={() => setShowSmoothFan((v) => !v)}
-                  >
-                    {tr.showSmoothFan}
-                  </button>
                 </div>
               </div>
 
@@ -620,7 +612,6 @@ export function EntryDetail({
                 characterOrbit={characterOrbit}
                 lang={lang}
                 showLabels={showLabels}
-                showSmoothFan={showSmoothFan}
                 mutationAnim={mutationAnim}
               />
 
