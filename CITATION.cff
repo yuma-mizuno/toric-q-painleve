@@ -24,20 +24,3 @@ references:
       - family-names: Mizuno
         given-names: Yuma
     year: 2026
-  - type: article
-    title: "q-Painlevé equations on cluster Poisson varieties via toric geometry"
-    journal: "Selecta Mathematica (New Series)"
-    volume: 30
-    year: 2024
-    doi: "10.1007/s00029-023-00906-2"
-    authors:
-      - family-names: Mizuno
-        given-names: Yuma
-  - type: article
-    title: "Cluster realization of q-Painlevé symmetries revisited"
-    year: 2026
-    doi: "10.48550/arXiv.2612.17090"
-    url: "https://arxiv.org/abs/2612.17090"
-    authors:
-      - family-names: Mizuno
-        given-names: Yuma

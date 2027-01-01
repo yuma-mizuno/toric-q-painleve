@@ -45,10 +45,8 @@ Pushes to `main` automatically build and deploy `dist/` to GitHub Pages via `.gi
 
 Citation metadata is provided in `CITATION.cff` (and via GitHub's "Cite this repository" button).
 
-Related papers:
+Accompanying paper:
 - Yuma Mizuno, *A catalogue of toric data for higher-dimensional q-Painlevé equations* (2026).
-- Yuma Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math. (N.S.) 30 (2024), 19. https://doi.org/10.1007/s00029-023-00906-2
-- Yuma Mizuno, *Cluster realization of q-Painlevé symmetries revisited* (2026). https://arxiv.org/abs/2612.17090
 
 ## License
 
