@@ -257,6 +257,45 @@ export function App() {
         )}
       </main>
 
+      <footer className="site-footer">
+        <div className="site-footer-left">
+          <RichMath text={tr.siteTitle} />
+          <span className="site-footer-sep" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/yuma-mizuno/toric-q-painleve/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apache-2.0
+          </a>
+        </div>
+        <nav className="site-footer-links" aria-label="External links">
+          <a
+            href="https://hexagonmath.org/2612.12194v1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tr.footerPaper}
+          </a>
+          <span className="site-footer-sep" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/yuma-mizuno/toric-q-painleve"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tr.footerGithub}
+          </a>
+          <span className="site-footer-sep" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/yuma-mizuno/toric-q-painleve/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tr.footerFeedback}
+          </a>
+        </nav>
+      </footer>
+
       <NotationModal
         open={notationOpen}
         lang={lang}

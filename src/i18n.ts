@@ -100,6 +100,9 @@ export const STRINGS = {
       total > 0 ? `全 ${total.toLocaleString()} 類共通の定義・規約` : '共通の定義・規約',
     notationTitle: '記号・規約（量子トーラス・トーリック $q$-接続・$\\operatorname{Hilb}^g(U)$）',
     closeModal: '閉じる',
+    footerPaper: '論文 (Hexagon)',
+    footerGithub: 'GitHub',
+    footerFeedback: 'フィードバック / Issues',
   },
   en: {
     siteTitle: 'Toric $q$-Painlevé Catalogue',
@@ -202,6 +205,9 @@ export const STRINGS = {
         : 'Shared Definitions & Conventions',
     notationTitle: 'Notation & Conventions (Quantum Torus · Toric $q$-Connection · $\\operatorname{Hilb}^g(U)$)',
     closeModal: 'Close',
+    footerPaper: 'Paper (Hexagon)',
+    footerGithub: 'GitHub',
+    footerFeedback: 'Feedback / Issues',
   },
 } as const;
 
