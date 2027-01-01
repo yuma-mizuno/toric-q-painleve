@@ -3,6 +3,7 @@ message: "If you use this catalogue or its data, please cite this repository and
 type: software
 title: "Toric q-Painlevé Catalogue"
 version: "1.0.0"
+doi: "10.5281/zenodo.25859330"
 repository-code: "https://github.com/yuma-mizuno/toric-q-painleve"
 url: "https://yuma-mizuno.github.io/toric-q-painleve/"
 license: Apache-2.0

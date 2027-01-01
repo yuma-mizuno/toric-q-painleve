@@ -1,5 +1,7 @@
 # Toric q-Painlevé Catalogue
 
+[![DOI](https://zenodo.org/badge/github/1520135405.svg)](https://doi.org/10.5281/zenodo.25859330)
+
 Interactive web catalogue of mutation classes of totally positive weighted seeds and their associated toric q-connections, boundary cycles, lattices, and Newton polygons.
 
 Live site: https://yuma-mizuno.github.io/toric-q-painleve/
@@ -47,6 +49,8 @@ Pushes to `main` automatically build and deploy `dist/` to GitHub Pages via `.gi
 ## Citation
 
 Citation metadata is provided in `CITATION.cff` (and via GitHub's "Cite this repository" button).
+
+- Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25859330
 
 Accompanying paper:
 - Yuma Mizuno, *A catalogue of toric data for higher-dimensional q-Painlevé equations* (2026), Hexagon preprint `hexagon:2612.12194v1`, https://hexagonmath.org/2612.12194v1.

@@ -298,6 +298,14 @@ export function App() {
           </a>
           <span className="site-footer-sep" aria-hidden="true">·</span>
           <a
+            href="https://doi.org/10.5281/zenodo.25859330"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            DOI
+          </a>
+          <span className="site-footer-sep" aria-hidden="true">·</span>
+          <a
             href="https://github.com/yuma-mizuno/toric-q-painleve"
             target="_blank"
             rel="noopener noreferrer"
